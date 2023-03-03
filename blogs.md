@@ -1,7 +1,7 @@
 ---
 layout: page
-permalink: /links/index.html
-title: Links
+permalink: /blogs/index.html
+title: Blogs
 ---
 
 ## My Blogs
@@ -13,12 +13,6 @@ title: Links
 - [本科，笔记，回忆录](https://mieclance.club/)
 
 
-
-## My friends
-
-- [rmy's Blog](https://www.raomengyu.top/)
-- [Zack Wu](https://www.zackwu.com/)
-- [杨希杰](https://yang-xijie.github.io/)
 
 
 
