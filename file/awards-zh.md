@@ -10,7 +10,7 @@ description: 王雨航的获奖记录（中文版）。
 ## 学术奖项
 
 - 2026/10：**CoRL 2026 Travel Award**（1,000 美元），论文 [Observe Before You Alert](/vlalert/)
-- 2024/07：**SMI 2024 最佳论文奖**（Best Paper Award），论文 [Computational design of custom-fit PAP masks](https://doi.org/10.1016/j.cag.2024.103998)
+- 2024/07：**SMI 2024 最佳论文奖**（Best Paper Award，第二作者），论文 [Computational design of custom-fit PAP masks](https://doi.org/10.1016/j.cag.2024.103998)
 
 ## 奖学金
 
@@ -23,6 +23,7 @@ description: 王雨航的获奖记录（中文版）。
 ## 程序设计竞赛
 
 - 2023/10：CCPC 中国大学生程序设计竞赛桂林站 **银牌**（Team: 廉颇老矣，尚能夺金）
+- 2023/5：江苏省大学生程序设计竞赛 **金牌**
 - 2023/5：ICPC 全球大学生程序设计竞赛西安全国邀请赛 **金牌**（Team: [Top dogs like real party](https://board.xcpcio.com/icpc/48th/xian-invitational?group=official)）
 - 2022/12：ICPC 亚洲区域赛合肥站 **铜牌**
 - 2022/12：ICPC 亚洲区域赛济南站 **铜牌**

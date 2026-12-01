@@ -13,7 +13,7 @@ title: Hobbies
 <img src="/images/Hiking.jpg" alt="Hiking" width="600" height="518" loading="lazy" decoding="async" style="width:300px;max-width:100%;height:auto;object-fit:cover;">
 </div>
 
-I started playing soccer when I was 10 years old, and in middle school I used to play for **NJ Starhawks** as a winger. In high school, I led my class to **win the championship** of school's soccer league, playing as a back. In college, I joined the Automation College soccer team and the Nanjing Information Engineering University soccer team, playing as a center forward. I once scored two goals in ten minutes in a soccer league game.
+I started playing soccer when I was 10 years old, and in middle school I used to play for **NJ Starhawks** as a winger. In high school, I led my class to **win the championship** of school's soccer league, playing as a back. In college, I joined the Automation College soccer team and the Nanjing University of Information Science and Technology (NUIST) soccer team, playing as a center forward. I once scored two goals in ten minutes in a soccer league game.
 
 In addition, I'm a middle-distance jogger amateur. I once won the third in the men's 1500m event at the college games. During the week, I also go to the gym and jog for an hour. Running allows me to make appointments for my body and mind, releases stress, and allows me to be more focused in my work. As my favorite author, Haruki Murakami, says, no matter how insignificant an action is, as long as you keep at it day after day, something like an objective perception will always come out of it.
 

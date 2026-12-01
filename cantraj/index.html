@@ -22,6 +22,7 @@
 <meta name="citation_title" content="CANTraj: Recovering Vehicle Trajectories from CAN Signals in Naturalistic Driving">
 <meta name="citation_author" content="Wang, Yuhang"><meta name="citation_author" content="Yang, Jingxin"><meta name="citation_author" content="Wei, Chuheng"><meta name="citation_author" content="Chen, Suyang"><meta name="citation_author" content="Chi, Haozhuang"><meta name="citation_author" content="Zhou, Hao">
 <meta name="citation_publication_date" content="2026">
+<meta name="citation_arxiv_id" content="2611.18442">
 <link rel="icon" href="/images/favicon.ico" sizes="48x48">
 <link rel="preload" href="/assets/proj/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/proj/proj.css">
@@ -32,7 +33,7 @@
 <script defer src="static/charts-results.js"></script>
 <script defer src="static/charts-signals.js"></script>
 <script defer src="static/charts-failures.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"CANTraj","description":"3,940 naturalistic drives from 454 pseudonymous drivers with decoded CAN events and time-aligned GNSS tracks, and the benchmark CANTraj-Bench: 98,972 episodes from 3,675 drives scored under eight protocols (online or offline access, an OpenStreetMap road disc or no map, the start heading given or withheld) with six re-implemented published attacks, the benchmark's own baselines, failure-aware metrics and driver-disjoint folds.","url":"https://wangyuhang-cmd.github.io/cantraj/","sameAs":["https://huggingface.co/datasets/HenryYHW/CANTraj","https://github.com/WangYuHang-cmd/GPS--CAN"],"license":"https://huggingface.co/datasets/HenryYHW/CANTraj","keywords":["CAN bus","trajectory recovery","route inference","location privacy","naturalistic driving","GNSS","benchmark"],"creator":{"@type":"Organization","name":"University of South Florida · MOTIF-Lab"},"distribution":[{"@type":"DataDownload","contentUrl":"https://huggingface.co/datasets/HenryYHW/CANTraj"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"CANTraj","description":"3,940 naturalistic drives from 454 pseudonymous drivers with decoded CAN events and time-aligned GNSS tracks, and the benchmark CANTraj-Bench: 98,972 episodes from 3,675 drives scored under eight protocols (online or offline access, an OpenStreetMap road disc or no map, the start heading given or withheld) with six re-implemented published attacks, the benchmark's own baselines, failure-aware metrics and driver-disjoint folds.","url":"https://wangyuhang-cmd.github.io/cantraj/","sameAs":["https://arxiv.org/abs/2611.18442","https://huggingface.co/datasets/HenryYHW/CANTraj","https://github.com/WangYuHang-cmd/GPS--CAN"],"license":"https://huggingface.co/datasets/HenryYHW/CANTraj","keywords":["CAN bus","trajectory recovery","route inference","location privacy","naturalistic driving","GNSS","benchmark"],"creator":{"@type":"Organization","name":"University of South Florida · MOTIF-Lab"},"distribution":[{"@type":"DataDownload","contentUrl":"https://huggingface.co/datasets/HenryYHW/CANTraj"}]}</script>
 </head>
 <body data-proj="cantraj" data-manifest="static/data/manifest.json" data-sources="key:sources">
 <a class="pj-skip" href="#main">Skip to content</a>
@@ -49,7 +50,7 @@
         <li class="pj-site-extra"><a href="/">Home</a></li><li class="pj-site-extra"><a href="/projects/">Projects</a></li>
         <li class="pj-dd"><button class="pj-dd__btn" type="button" aria-expanded="false" aria-haspopup="true">More works <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · KDD 2027</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · KDD 2027</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027 (submitted)</span></a></div></li>
-        <li><a class="btn btn--sm" href="https://github.com/WangYuHang-cmd/GPS--CAN" target="_blank" rel="noopener">Code</a></li>
+        <li><a class="btn btn--sm" href="https://arxiv.org/abs/2611.18442" target="_blank" rel="noopener"><span class="arxiv-mark">arXiv</span> 2611.18442</a></li>
       </ul>
     </nav>
     <button class="pj-burger" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -67,9 +68,10 @@
         <h1 class="pj-h1"><span class="pj-wordmark">CANTraj</span><span class="pj-title">Recovering Vehicle Trajectories from CAN Signals in Naturalistic Driving</span></h1>
         <p class="pj-thesis">Remove the GPS and keep the CAN bus, and the route is still there: <b>CANTraj</b> pairs decoded CAN events with time-aligned GNSS tracks for thousands of naturalistic drives, and <b>CANTraj-Bench</b> measures how much of a trajectory six re-implemented published attacks and the benchmark's own baselines recover from the vehicle signals once one position is known.</p>
         <p class="pj-lede"><data class="n" value="3940" data-src="gh-supp">3,940</data> drives from <data class="n" value="454" data-src="gh-supp">454</data> pseudonymous drivers, re-decoded from aftermarket driver-assistance systems on the drivers' own cars; the benchmark scores <data class="n" value="3675" data-src="hf-card">3,675</data> of them (<data class="n" value="431" data-src="hf-card">431</data> drivers, <data class="n" value="266" data-src="log-manifest">266</data> vehicle platforms, <data class="n" value="1380" data-src="log-manifest">1,380</data> hours, <data class="n" value="85919" data-src="log-manifest">85,919</data> km) cut into <data class="n" value="98972" data-src="hf-card">98,972</data> episodes with explicit rules for signal sources, map access, missing outputs and driver-disjoint folds. With a road map, speed and steering, the offline beam search recovers <data class="n" value="88" data-src="gh-main-board">88 %</data> of five-minute test routes at a median error of <data class="n" value="37" data-src="gh-main-board">37 m</data>; without a map every CAN-only method drifts hundreds of metres within five minutes.</p>
-        <div class="pj-pills"><span class="pj-pill pj-pill--accent">paper under review · 2026</span><span class="pj-pill"><data class="n" value="98972" data-src="hf-card">98,972</data> episodes · <data class="n" value="8" data-src="hf-card-protocols">8</data> protocols</span><span class="pj-pill"><data class="n" value="6" data-src="hf-card-methods">6</data> published methods re-implemented</span></div>
+        <div class="pj-pills"><span class="pj-pill pj-pill--accent">arXiv 2611.18442 · 2026 · under review</span><span class="pj-pill"><data class="n" value="98972" data-src="hf-card">98,972</data> episodes · <data class="n" value="8" data-src="hf-card-protocols">8</data> protocols</span><span class="pj-pill"><data class="n" value="6" data-src="hf-card-methods">6</data> published methods re-implemented</span></div>
         <div class="pj-cta">
           <a class="btn btn--primary" href="#examples">Explore the recovered windows</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.18442" target="_blank" rel="noopener"><span class="arxiv-mark">arXiv</span> Paper</a>
           <a class="btn" href="https://huggingface.co/datasets/HenryYHW/CANTraj" target="_blank" rel="noopener">Data on Hugging Face <small>gated · manual approval</small></a>
           <a class="btn" href="https://github.com/WangYuHang-cmd/GPS--CAN" target="_blank" rel="noopener">Code on GitHub</a>
           <a class="btn" href="https://github.com/WangYuHang-cmd/GPS--CAN/blob/main/supplementary/supplementary.pdf" target="_blank" rel="noopener">Supplementary PDF</a>
@@ -116,8 +118,8 @@
         <p><b>CANTraj</b> pairs decoded CAN events with time-aligned GNSS trajectories at scale, and <b>CANTraj-Bench</b> defines one task, <data class="n" value="8" data-src="hf-card-protocols">eight</data> protocols, failure-aware metrics and driver-disjoint folds on which <data class="n" value="6" data-src="hf-card-methods">six</data> re-implemented attacks and the benchmark's baselines are compared on the same drives. Three questions organise the study: which methods and signals work (RQ1), how prior information and trip duration change recovery (RQ2), and what limits accuracy, robustness and efficiency (RQ3).</p>
       </div>
       <aside class="pj-glance reveal" style="--i:1"><dl>
-        <div><dt>Status</dt><dd>paper under review · 2026</dd></div>
-        <div><dt>Links</dt><dd><a href="https://huggingface.co/datasets/HenryYHW/CANTraj" target="_blank" rel="noopener">Dataset</a><a href="https://github.com/WangYuHang-cmd/GPS--CAN" target="_blank" rel="noopener">Code</a><a href="https://github.com/WangYuHang-cmd/GPS--CAN/blob/main/supplementary/supplementary.pdf" target="_blank" rel="noopener">Supplementary</a><a href="#cite">BibTeX</a></dd></div>
+        <div><dt>Status</dt><dd>arXiv 2611.18442 · v1 · 13 Nov 2026 · under review</dd></div>
+        <div><dt>Links</dt><dd><a href="https://arxiv.org/abs/2611.18442" target="_blank" rel="noopener">arXiv</a><a href="https://huggingface.co/datasets/HenryYHW/CANTraj" target="_blank" rel="noopener">Dataset</a><a href="https://github.com/WangYuHang-cmd/GPS--CAN" target="_blank" rel="noopener">Code</a><a href="https://github.com/WangYuHang-cmd/GPS--CAN/blob/main/supplementary/supplementary.pdf" target="_blank" rel="noopener">Supplementary</a><a href="#cite">BibTeX</a></dd></div>
         <div><dt>Task</dt><dd>Given the in-vehicle signals of one drive and the vehicle's position at one instant, return the position at every later second of a 1-, 5- or 15-minute window or of the rest of the drive.</dd></div>
         <div><dt>Protocols</dt><dd class="mono">online / offline · OpenStreetMap road disc / no map · start heading given / withheld → <data class="n" value="8" data-src="hf-card-protocols">8</data> protocols, <data class="n" value="5" data-src="gh-main-board">5</data> reported in the paper</dd></div>
         <div><dt>Signals</dt><dd class="mono">CAN speed · steering angle · pedals · yaw rate, re-decoded at <data class="n" value="100" data-src="hf-card">100 Hz</data> (full logs) or <data class="n" value="10" data-src="hf-card">10 Hz</data> (compressed logs) · GNSS reference at about 1 Hz (modem receiver) or up to 10 Hz (u-blox receiver)</dd></div>
@@ -621,11 +623,13 @@
   <div class="pj-wrap">
     <div class="sec-head reveal"><span class="sec-num">11 · CITE</span><h2>Cite the dataset and the benchmark</h2><p class="sec-lede">The paper is under review (2026); the entry below will be replaced by the final reference once it is published.</p></div>
     <div class="bib reveal"><div class="bib__head"><b>BibTeX</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@misc{wang2026cantraj,
-  title  = {{CANTraj}: Recovering Vehicle Trajectories from {CAN} Signals in Naturalistic Driving},
-  author = {Wang, Yuhang and Yang, Jingxin and Wei, Chuheng and Chen, Suyang and Chi, Haozhuang and Zhou, Hao},
-  year   = {2026},
-  note   = {Paper under review. Dataset CANTraj and benchmark CANTraj-Bench:
-            https://huggingface.co/datasets/HenryYHW/CANTraj; code: https://github.com/WangYuHang-cmd/GPS--CAN}
+  title         = {{CANTraj}: Recovering Vehicle Trajectories from {CAN} Signals in Naturalistic Driving},
+  author        = {Wang, Yuhang and Yang, Jingxin and Wei, Chuheng and Chen, Suyang and Chi, Haozhuang and Zhou, Hao},
+  year          = {2026},
+  eprint        = {2611.18442},
+  archivePrefix = {arXiv},
+  note          = {Paper under review. Dataset CANTraj and benchmark CANTraj-Bench:
+                   https://huggingface.co/datasets/HenryYHW/CANTraj; code: https://github.com/WangYuHang-cmd/GPS--CAN}
 }</pre></div>
     <p class="pj-lede reveal" style="max-width:none">When you use the data, also cite the DriveDNA paper (KDD 2027; arXiv:2607.23822), whose research license governs the release:</p>
     <div class="bib reveal" style="margin-top:12px"><div class="bib__head"><b>BibTeX · license paper</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@inproceedings{wang2027drivedna,

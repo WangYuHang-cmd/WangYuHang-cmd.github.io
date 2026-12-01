@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VTT · Reading Vehicle Size and Powertrain from Motion</title>
+<title>VTT · Reading Vehicle Size and Powertrain Type from Motion Across Unseen Car Models</title>
 <meta name="description" content="VTT (Vehicle Power Type Trajectory dataset): 9,062 drives, 3,949.8 hours, 1,431 pseudonymous vehicles and 174 car models of 10 Hz trajectory and CAN signals, labelled with footprint size class and powertrain. A benchmark on 41 held-out car models: BEV vs ICE reaches 93.0 drive-level macro-F1, size 67.1, with zero-training ceiling analyses that say why size stays far from 90.">
 <meta name="keywords" content="vehicle type inference, powertrain classification, electric vehicle, BEV vs ICE, vehicle size class, footprint, trajectory dataset, CAN bus, time series classification, held-out car models, driving automation, naturalistic driving">
 <meta name="author" content="Yuhang Wang, Yuechen Guo, Jingxin Yang, Chuheng Wei, Suyang Chen, Abdulaziz Alhuraish, Yiyi Wang, Jingran Sun, Hao Zhou">
@@ -58,7 +58,7 @@
     <div class="pj-hero__grid">
       <div class="pj-hero__text">
         <p class="pj-eyebrow">Dataset &amp; benchmark · vehicle type from motion · IEEE IV 2027, in submission</p>
-        <h1 class="pj-h1"><span class="pj-wordmark">VTT</span><span class="pj-title">Reading Vehicle Size and Powertrain from Motion</span></h1>
+        <h1 class="pj-h1"><span class="pj-wordmark">VTT</span><span class="pj-title">Reading Vehicle Size and Powertrain Type from Motion Across Unseen Car Models</span></h1>
         <p class="pj-thesis">Sixty seconds of how a car moves — speed, pedals, steering, yaw, the gap to the car ahead — carry a readable signature of <b>what</b> is moving. On car models never seen in training, <b>powertrain</b> (BEV vs ICE) reads at 93.0 drive-level macro-F1; <b>size</b> stays at 67.1, and zero-training ceiling analyses say why.</p>
         <p class="pj-lede">VTT is a trajectory + CAN dataset at 10 Hz: 9,062 drives, 3,949.8 hours, 1,431 pseudonymous vehicles, 174 car models and 201,390 eligible 60-s windows, each drive labelled with its platform's footprint size class (SMALL / MID / LARGE; cuts 4.43 / 4.88 m²) and powertrain (ICE / HEV / PHEV / BEV). The headline split holds out 41 car models; four sequence architectures, feature baselines, a pre-registered method campaign and an episode-centric multiple-instance model are scored under window-, drive- and vehicle-level protocols.</p>
         <div class="pj-pills"><span class="pj-pill pj-pill--accent">IEEE IV 2027 · in submission · draft PDF</span><span class="pj-pill">41 held-out car models · 3 seeds · cluster-bootstrap CI</span><span class="pj-pill">CC BY 4.0 · gated, manual approval</span></div>

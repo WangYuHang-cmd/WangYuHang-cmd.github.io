@@ -40,11 +40,12 @@ Below is the full set of projects. Explore more of my work on
   <div class="work-card">
     <a class="thumb" href="/cantraj/"><img src="/images/th_cantraj.jpg" alt="CANTraj" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
-      <div class="venue">paper under review · 2026</div>
+      <div class="venue">arXiv 2026 · under review</div>
       <h3><a href="/cantraj/">CANTraj</a></h3>
       <p class="blurb">A dataset of paired CAN and GNSS drives (3,940 drives, 454 drivers) and a benchmark for recovering vehicle trajectories from vehicle-bus signals: eight protocols, six re-implemented published attacks, failure-aware metrics.</p>
       <div class="badges">
         <a class="primary" href="/cantraj/">Project Page →</a>
+        <a href="https://arxiv.org/abs/2611.18442" target="_blank">arXiv</a>
         <a href="https://github.com/WangYuHang-cmd/GPS--CAN" target="_blank">GitHub</a>
         <a href="https://huggingface.co/datasets/HenryYHW/CANTraj" target="_blank">🤗 Data</a>
         <a href="https://github.com/WangYuHang-cmd/GPS--CAN/blob/main/supplementary/supplementary.pdf" target="_blank">Supplementary</a>

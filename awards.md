@@ -93,7 +93,7 @@ title: Awards
     <li class="tl-item" data-kind="award">
       <time class="tl-date" datetime="2024-07">2024/07</time>
       <span class="tl-dot" aria-hidden="true"></span>
-      <div class="tl-body"><p><span class="aw-glyph" data-medal="trophy" aria-hidden="true"><svg><use href="#aw-i-trophy"/></svg></span><b>Best Paper Award</b> — Shape Modeling International (SMI 2024), for <a href="https://doi.org/10.1016/j.cag.2024.103998" target="_blank" rel="noopener">Computational design of custom-fit PAP masks</a></p></div>
+      <div class="tl-body"><p><span class="aw-glyph" data-medal="trophy" aria-hidden="true"><svg><use href="#aw-i-trophy"/></svg></span><b>Best Paper Award</b> (co-author) — Shape Modeling International (SMI 2024), for <a href="https://doi.org/10.1016/j.cag.2024.103998" target="_blank" rel="noopener">Computational design of custom-fit PAP masks</a></p></div>
     </li>
   </ol>
 </section>
