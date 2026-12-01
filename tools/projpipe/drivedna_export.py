@@ -7,12 +7,16 @@ from common import PATHS, CAPS, write_json, carry_review, num, lqip, ffprobe, sh
 REPO = PATHS["repo"]; PAGE = os.path.join(REPO, "drivedna"); DATA = os.path.join(PAGE, "static", "data"); MEDIA = os.path.join(PAGE, "static", "media")
 WORK = os.path.join(PATHS["work"], "drivedna"); SITE = os.path.join(WORK, "site")
 for d in (DATA, MEDIA, WORK): os.makedirs(d, exist_ok=True)
-HOST = "henry@LAB_HOST"; PW = os.path.expanduser("~/Desktop/LAB_HOST.txt"); REMOTE = "/data/datasets/temporary/web_showcase_proj/drivedna/"
+# lab server, used by --pull only: PROJPIPE_LAB_HOST=user@host; sshpass password file PROJPIPE_LAB_PASSFILE (default ~/.config/projpipe/lab.pass)
+HOST = os.environ.get("PROJPIPE_LAB_HOST"); PASSFILE = os.environ.get("PROJPIPE_LAB_PASSFILE", os.path.expanduser("~/.config/projpipe/lab.pass"))
+REMOTE = "/data/datasets/temporary/web_showcase_proj/drivedna/"
 ARXIV = "https://arxiv.org/abs/2607.23822v1"; TODAY = "2026-10-02"
 ap = argparse.ArgumentParser(); ap.add_argument("--pull", action="store_true"); ap.add_argument("--force", action="store_true"); A = ap.parse_args()
 if A.pull:
-    subprocess.run(["sshpass", "-f", PW, "rsync", "-az", "--delete", f"{HOST}:{REMOTE}site/", SITE + "/"], check=True)
-    subprocess.run(["sshpass", "-f", PW, "scp", "-q", f"{HOST}:{REMOTE}embedding_drivedna.json", os.path.join(WORK, "embedding.json")], check=True)
+    if not HOST: sys.exit("drivedna_export.py --pull: set PROJPIPE_LAB_HOST=user@host for the lab server (password file: PROJPIPE_LAB_PASSFILE, default ~/.config/projpipe/lab.pass)")
+    if not os.path.isfile(PASSFILE): sys.exit(f"drivedna_export.py --pull: password file {PASSFILE} not found (set PROJPIPE_LAB_PASSFILE)")
+    subprocess.run(["sshpass", "-f", PASSFILE, "rsync", "-az", "--delete", f"{HOST}:{REMOTE}site/", SITE + "/"], check=True)
+    subprocess.run(["sshpass", "-f", PASSFILE, "scp", "-q", f"{HOST}:{REMOTE}embedding_drivedna.json", os.path.join(WORK, "embedding.json")], check=True)
 files, items = {}, {}
 def put(key, name, obj, first_view=False):
     p = os.path.join(DATA, name); n, h = write_json(p, obj); files[key] = {"path": "static/data/" + name, "sha256": h, "bytes": n, "first_view": first_view}; print(f"  data  {name:26s} {n/1024:7.1f} KB")

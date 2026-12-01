@@ -32,7 +32,7 @@
   <meta name="citation_publication_date" content="2025">
   <meta name="citation_conference_title" content="IEEE International Conference on Intelligent Transportation Systems (ITSC)">
   <meta name="citation_arxiv_id" content="2505.09092">
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,10 +44,7 @@
    "description":"An open dataset of lane keeping assist (LKA) performance from 62 production vehicle models under real-world driving: 389 hours of decoded vehicle CAN signals, synchronized front video and scene annotations.",
    "url":"https://wangyuhang-cmd.github.io/openlka/","license":"https://wangyuhang-cmd.github.io/openlka/#access-terms",
    "creator":{"@type":"Organization","name":"MOTIF-Lab, University of South Florida"},
-   "distribution":[{"@type":"DataDownload","contentUrl":"https://github.com/OpenLKA/OpenLKA"},
-     {"@type":"DataDownload","name":"Normal subset (pre-release)","contentUrl":"https://www.dropbox.com/scl/fo/2xoy6kwb3byedk12phadm/"},
-     {"@type":"DataDownload","name":"Failure subset (pre-release)","contentUrl":"https://www.dropbox.com/scl/fo/ja3m1cdqd5kpm68kuarg4/"},
-     {"@type":"DataDownload","name":"Alert subset (pre-release)","contentUrl":"https://www.dropbox.com/scl/fo/jv5aj0qb1w6qzrd3vum4w/"}],
+   "distribution":[{"@type":"DataDownload","contentUrl":"https://github.com/OpenLKA/OpenLKA"}],
    "citation":"https://arxiv.org/abs/2505.09092","keywords":["lane keeping assist","ADAS","naturalistic driving","CAN bus","road markings"]}
   </script>
 </head>
@@ -79,12 +76,12 @@
           <button class="lk-dd__btn" id="lk-more" aria-expanded="false" aria-controls="lk-more-menu">More works <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <ul class="lk-dd__menu" id="lk-more-menu">
             <li><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a></li>
-            <li><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · arXiv 2026</span></a></li>
-            <li><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · arXiv 2026</span></a></li>
+            <li><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · KDD 2027</span></a></li>
+            <li><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · KDD 2027</span></a></li>
             <li><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a></li>
             <li><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a></li>
             <li><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a></li>
-            <li><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027</span></a></li>
+            <li><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027 (submitted)</span></a></li>
             <li><a href="/cantraj/"><b>CANTraj</b><span>Trajectory recovery from CAN signals · under review 2026</span></a></li>
           </ul>
         </li>
@@ -424,7 +421,7 @@
         </aside>
         <figure class="sx__route" id="sx-route">
           <svg viewBox="0 0 300 200" aria-hidden="true"><path id="sx-route-all" class="route__all" d=""/><path id="sx-route-done" class="route__done" d=""/><circle id="sx-route-dot" class="route__dot" r="4" cx="-10" cy="-10"/><g id="sx-route-scale" class="route__scale"></g></svg>
-          <figcaption id="sx-route-cap">GPS track at 1 Hz · bright = driven so far</figcaption>
+          <figcaption id="sx-route-cap">GPS track · bright = driven so far</figcaption>
         </figure>
         <dl class="sx__meta" id="sx-meta">
           <div><dt>Recorder</dt><dd id="sx-m-dongle" class="mono">—</dd></div>
@@ -447,27 +444,27 @@
     </div>
 
     <h3 class="sub-head reveal">Three recorders, one method</h3>
-    <p class="panel__sub reveal">Three of the lab's own comma 3X recorders produced the clips on this page. Each has a fixed ID that appears in every file name; those IDs are the provenance key for every clip and table here.</p>
+    <p class="panel__sub reveal">Three of the lab's own comma 3X recorders produced the clips on this page. For privacy they appear here as Recorders A, B and C, route names are replaced by neutral labels, every route is trimmed at both ends and GPS positions are rounded to about 100 m.</p>
     <div class="rec-grid" id="rec-grid" data-src="static/can/dongles.json">
       <article class="rec tilt reveal" style="--i:0" data-dongle="rec-A">
-        <span class="rec__id mono">rec-A</span>
+        <span class="rec__id mono">Recorder A</span>
         <h4>Mach-E · Model 3 · Ioniq 5 · Niro EV · Maverick</h4>
         <dl class="rec__stats"><div><dt>Hours</dt><dd data-rec="hours">52.1</dd></div><div><dt>km</dt><dd data-rec="km">2,516</dd></div><div><dt>Route logs</dt><dd data-rec="routes">113</dd></div></dl>
       </article>
       <article class="rec tilt reveal" style="--i:1" data-dongle="rec-B">
-        <span class="rec__id mono">rec-B</span>
+        <span class="rec__id mono">Recorder B</span>
         <h4>Main lab recorder: Tiguan · RAV4 · Camry · Accord Hybrid · Ioniq 5 · Model 3 · Model X · Niro · EV6 · Civic</h4>
         <dl class="rec__stats"><div><dt>Hours</dt><dd data-rec="hours">122.6</dd></div><div><dt>km</dt><dd data-rec="km">6,766</dd></div><div><dt>Route logs</dt><dd data-rec="routes">238</dd></div></dl>
       </article>
       <article class="rec tilt reveal" style="--i:2" data-dongle="rec-C">
-        <span class="rec__id mono">rec-C</span>
+        <span class="rec__id mono">Recorder C</span>
         <h4>Kia EV6</h4>
         <dl class="rec__stats"><div><dt>Hours</dt><dd data-rec="hours">5.6</dd></div><div><dt>km</dt><dd data-rec="km">268</dd></div><div><dt>Route logs</dt><dd data-rec="routes">7</dd></div></dl>
       </article>
     </div>
     <figure class="recmap reveal" id="recmap" data-src="static/can/routes_map.json" hidden>
-      <svg viewBox="0 0 600 400" role="img" aria-labelledby="recmap-title"><title id="recmap-title">Map of every GPS-tagged route driven by the three lab recorders around Tampa Bay, colored by recorder</title></svg>
-      <figcaption>Every GPS-tagged route from the three recorders, drawn as the section comes into view. Most of the mileage is I-275, I-75 and the rural two-lane loop north of Tampa.</figcaption>
+      <svg viewBox="0 0 600 400" role="img" aria-labelledby="recmap-title"><title id="recmap-title">Map of the GPS-tagged routes driven by the three lab recorders around Tampa Bay, colored by recorder, with at least the first and last kilometre of each route removed and positions rounded to about 100 m</title></svg>
+      <figcaption>GPS-tagged routes from the three recorders, drawn as the section comes into view. At least the first and last kilometre of every route is removed (very short routes are left out) and positions are rounded to about 100 m. Most of the mileage is I-275, I-75 and the rural two-lane loop north of Tampa.</figcaption>
     </figure>
     <p class="rec__foot reveal" id="rec-foot">These three devices hold <b data-rec="total_hours">180</b> h, <b data-rec="total_km">9,549</b> km and <b data-rec="total_routes">358</b> route logs on the lab server, counted per recording (hours and distance from the route metadata, routes from the dataset directory). The paper's Tampa figures (323 h, 127 unique routes) cover the whole campaign and de-duplicate repeated drives of the same road.</p>
 
@@ -750,7 +747,7 @@
           <li><b>Alert</b> the LKAlert subset for warning research</li>
         </ul>
         <div class="cta">
-          <a class="btn" href="#access-open"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Open samples (Dropbox)</a>
+          <a class="btn" href="#access-open"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Open samples</a>
           <a class="btn btn--primary" href="#access"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Request the full dataset</a>
         </div>
       </div>
@@ -794,8 +791,8 @@
     <h3 class="sub-head reveal">The dataset family</h3>
     <div class="family">
       <a class="fam reveal" style="--i:0" href="/adasto/"><img src="/images/th_adasto.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">IEEE ITSC 2026</span><h4>ADAS-TO</h4><p>16,446 takeover-centered clips from 364 drivers. The fleet clips on this page come from it.</p></div></a>
-      <a class="fam reveal" style="--i:1" href="/baton/"><img src="/images/th_baton.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">Preprint 2026</span><h4>BATON</h4><p>136.6 h of bidirectional human and automation control transitions with video, CAN, radar and GPS.</p></div></a>
-      <a class="fam reveal" style="--i:2" href="/drivedna/"><img src="/images/th_drivedna.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">Preprint 2026</span><h4>DriveDNA</h4><p>Driving-style identification: 4,121 drives from 465 drivers, 975 h.</p></div></a>
+      <a class="fam reveal" style="--i:1" href="/baton/"><img src="/images/th_baton.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">KDD 2027</span><h4>BATON</h4><p>204.9 h of bidirectional human and automation control transitions with video, CAN, radar and GPS.</p></div></a>
+      <a class="fam reveal" style="--i:2" href="/drivedna/"><img src="/images/th_drivedna.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">KDD 2027</span><h4>DriveDNA</h4><p>Driving-style identification: 4,121 drives from 465 drivers, 975 h.</p></div></a>
       <a class="fam reveal" style="--i:3" href="/drivemotion/"><img src="/images/th_drivemotion.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">IEEE/CVF WACV 2027</span><h4>DriveMotion</h4><p>400 h of privacy-reduced in-cabin body motion for driver-motion forecasting.</p></div></a>
       <a class="fam reveal" style="--i:4" href="/vlalert/"><img src="/images/th_vlalert.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">CoRL 2026</span><h4>VLAlert</h4><p>Observe before you alert: a vision-language framework for adaptive driver alerting, with a 192,892-tick benchmark.</p></div></a>
       <a class="fam reveal" style="--i:5" href="/tridrive/"><img src="/images/th_tridrive.jpg" width="620" height="388" alt="" loading="lazy" decoding="async"><div><span class="fam__v">arXiv 2026</span><h4>TriDrive</h4><p>A world model that forecasts driver, vehicle and road demands in real time on a dash-mounted device.</p></div></a>
@@ -822,11 +819,13 @@
       <article class="tier reveal" style="--i:0" id="access-open">
         <span class="badge badge--ok">Available now</span>
         <h3>Open samples</h3>
-        <p>Normal, Failure and Alert pre-release folders on Dropbox; code, DBC files and <code>download.sh --partial</code> on GitHub.</p>
+        <p>Normal, Failure and Alert pre-release folders (new download links coming soon); code, DBC files and <code>download.sh --partial</code> on GitHub.</p>
         <div class="cta">
+          <!-- Normal / Failure / Alert sample buttons hidden: their Dropbox links return 404. Restore them once new links are available.
           <a class="btn btn--sm" href="https://www.dropbox.com/scl/fo/2xoy6kwb3byedk12phadm/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Normal</a>
           <a class="btn btn--sm" href="https://www.dropbox.com/scl/fo/ja3m1cdqd5kpm68kuarg4/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Failure</a>
           <a class="btn btn--sm" href="https://www.dropbox.com/scl/fo/jv5aj0qb1w6qzrd3vum4w/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Alert</a>
+          -->
           <a class="btn btn--sm" href="https://github.com/OpenLKA/OpenLKA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
         </div>
       </article>

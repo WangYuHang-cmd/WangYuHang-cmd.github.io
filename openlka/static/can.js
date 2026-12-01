@@ -2,7 +2,8 @@
    Loaded after openlka.js, which already binds .reveal, [data-count], [data-zoom], .tabs, .vcard,
    .tile--video and the two modals; nothing here touches those. The only global is window.OpenLKACan.
    Data contract: static/can/index.json → clips[].files.{video,poster,signals,track,frames}, dongles.json,
-   routes_map.json, hero-trace.json (see openlka/pipeline); an explicit null for dongles/route_map means "not published".
+   routes_map.json, hero-trace.json, as published by tools/projpipe/openlka_privacy.py (recorders rec-A/B/C, routes route_NNN,
+   dates only, GPS at 3 dp, route ends trimmed); an explicit null for dongles/route_map/files.track means "not published".
    Nothing is fetched until #can is near the viewport, except the ≤ 8 KB hero trace, which loads in an idle callback
    after the page has loaded. Clip files are cached per clip as promises (a failed or aborted fetch evicts itself).
    CSS hooks owned here: #sx gets .is-js at init, .is-loading / .is-live / .is-playing / .is-full / .is-error as state. */
@@ -22,6 +23,7 @@
   function fmtClock(t) { t = Math.max(0, t || 0); var m = Math.floor(t / 60), s = Math.floor(t - m * 60); return m + ':' + (s < 10 ? '0' : '') + s; }
   function signed(v, dp) { return (v < 0 ? '−' : '+') + Math.abs(v).toFixed(dp); }
   function setText(el, s) { if (el && el.textContent !== s) el.textContent = s; }
+  function shortId(id) { id = String(id == null ? '' : id); return id.length <= 8 ? id : id.slice(0, 8) + '…'; } // rec-A stays whole; a long raw id is cut
   function cssVar(el, name, fb) { var v = ''; try { v = getComputedStyle(el).getPropertyValue(name).trim(); } catch (e) { /* detached */ } return v || fb; }
   function fetchJSON(u, signal) {
     return fetch(u, { signal: signal, credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + u); return r.json(); });
@@ -134,7 +136,7 @@
     var out = {}; if (!d || typeof d !== 'object') return out;
     if (Array.isArray(d.dongles)) { d.dongles.forEach(function (r) { if (r && r.dongle) out[r.dongle] = r; }); return out; }
     var src = d.dongles && typeof d.dongles === 'object' ? d.dongles : d;
-    Object.keys(src).forEach(function (k) { if (/^[0-9a-f]{8,}$/i.test(k) && src[k] && typeof src[k] === 'object') out[k] = src[k]; });
+    Object.keys(src).forEach(function (k) { if (/^(?:[0-9a-f]{8,}|rec-[a-z0-9]+)$/i.test(k) && src[k] && typeof src[k] === 'object') out[k] = src[k]; });
     return out;
   }
   /* route count: the aggregate writes `route_logs` (dataset directory count); older/other shapes use `routes` */
@@ -178,7 +180,7 @@
         svg.appendChild(p); paths.push(p);
       });
       var lbl = svgEl('text', { 'class': 'recmap__label recmap__label--' + k, x: 16, y: 22 + 16 * k, 'data-dongle': g.id });
-      lbl.textContent = g.id.slice(0, 8) + '… · ' + g.lines.length + ' route' + (g.lines.length === 1 ? '' : 's'); svg.appendChild(lbl);
+      lbl.textContent = shortId(g.id) + ' · ' + g.lines.length + ' route' + (g.lines.length === 1 ? '' : 's'); svg.appendChild(lbl);
     });
     // progressive drawing: can.css transitions stroke-dashoffset from --len to 0 once .is-drawn is set (--i staggers, reduced motion overrides)
     var N = paths.length;
@@ -406,7 +408,7 @@
           (isNum(lane.dev) ? '; ' + Math.abs(lane.dev).toFixed(2) + ' m ' + (lane.dev >= 0 ? 'left' : 'right') : ''));
       }
       evButtons.forEach(function (b) { var et = parseFloat(b.getAttribute('data-t')); b.classList.toggle('is-now', Math.abs(t - et) <= 1); b.classList.toggle('is-past', t > et + 1); });
-      if (st.route && routeCap) setText(routeCap, 'GPS track at 1 Hz · bright = driven so far · ' + (st.route.distAt(t) / 1000).toFixed(1) + ' km driven');
+      if (st.route && routeCap) setText(routeCap, 'GPS track · bright = driven so far · ' + (st.route.distAt(t) / 1000).toFixed(1) + ' km driven');
     }
 
     /* ----- raw-frame ticker (14 recycled rows) and the static frames table ----- */
@@ -548,7 +550,7 @@
         var img = document.createElement('img'); img.className = 'sx__tab-thumb'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; if (c.files && c.files.poster) img.src = url(c.files.poster);
         var ti = document.createElement('span'); ti.className = 'sx__tab-title'; ti.textContent = c.title || c.id;
         var sub = document.createElement('span'); sub.className = 'sx__tab-sub';
-        sub.textContent = [[c.make, c.model].filter(Boolean).join(' '), c.dongle ? String(c.dongle).slice(0, 8) + '…' : '', c.where].filter(Boolean).join(' · ');
+        sub.textContent = [[c.make, c.model].filter(Boolean).join(' '), c.dongle ? shortId(c.dongle) : '', c.where].filter(Boolean).join(' · ');
         b.appendChild(img); b.appendChild(ti); b.appendChild(sub);
         b.addEventListener('click', function () { selectClip(c.id); });
         b.addEventListener('keydown', function (ev) {

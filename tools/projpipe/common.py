@@ -26,6 +26,13 @@ def cabin_allow():
     f = os.environ.get("PROJPIPE_CABIN_ALLOW_FILE", os.path.expanduser("~/Desktop/Drive/.projpipe_cabin_allow"))
     return [l.strip() for l in open(f)] if os.path.exists(f) else []
 CABIN_ALLOW = cabin_allow()
+def deny_tokens():
+    """Raw identifiers (recorder ids, route names, …) that must never appear in a published file. Kept OUT of the repository:
+    the file named by PROJPIPE_DENY_TOKENS, else ~/Desktop/Drive/.projpipe_deny_tokens (one token per line, # comments).
+    A missing file means no tokens. Matched exactly by validate.py; never printed or written to outputs."""
+    f = os.environ.get("PROJPIPE_DENY_TOKENS") or os.path.expanduser("~/Desktop/Drive/.projpipe_deny_tokens")
+    if not os.path.exists(f): return set()
+    with open(f, encoding="utf8") as fh: return {l.strip() for l in fh if l.strip() and not l.lstrip().startswith("#")}
 FORBIDDEN = [
     ("dongle id", re.compile(r"(?<![0-9a-f.])[0-9a-f]{16}(?![0-9a-f])")),  # not after a decimal point (floats)
     ("route id", re.compile(r"[0-9a-f]{8}--[0-9a-f]{10}")),
@@ -35,7 +42,7 @@ FORBIDDEN = [
     ("youtube id", re.compile(r"(?:[?&]v=|youtu\.be/)[\w-]{11}")),
     ("bilibili id", re.compile(r"\bBV[0-9A-Za-z]{10}\b")),
     ("gps key", re.compile(r"\"(?:lat|lon|latitude|longitude|gps_lat|gps_lon)\"\s*:")),
-    ("local path", re.compile(r"/home/henry|/data/datasets|Dropbox")),
+    ("local path", re.compile(r"/home/henry|/data/datasets|Dropbox(?:\s\([^)]*\))?[/\\]|\w+ Dropbox/")),  # Dropbox folders, not the word or dropbox.com
     ("hf token", re.compile(r"hf_[A-Za-z0-9]{20,}")),
     ("openai key", re.compile(r"sk-[A-Za-z0-9_-]{20,}")),
     ("jwt", re.compile(r"eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}")),

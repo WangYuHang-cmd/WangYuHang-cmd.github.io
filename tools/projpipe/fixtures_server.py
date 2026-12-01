@@ -7,7 +7,7 @@ and writes embedding/1 JSON. No raw ids leave this script (write_json scans)."""
 import os, sys, json, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import embedding_from_tsne, knn_purity, write_json, num
-ROOT = "/home/USER/Desktop/Drive/DriveDNA"; OUT = sys.argv[1] if len(sys.argv) > 1 else "/data/datasets/temporary/web_showcase_proj/drivedna/embedding_drivedna.json"
+ROOT = os.path.expanduser("~/Desktop/Drive/DriveDNA"); OUT = sys.argv[1] if len(sys.argv) > 1 else "/data/datasets/temporary/web_showcase_proj/drivedna/embedding_drivedna.json"
 SEED, CAP = 20260709, 60
 W = pd.read_parquet(f"{ROOT}/data/segments/windows.parquet"); H = pd.read_parquet(f"{ROOT}/hf_staging/data/windows.parquet")
 assert len(W) == len(H) == 62674

@@ -2,13 +2,47 @@
 """projpipe · validator (contracts + privacy gate + budgets).
 
   validate.py --fixtures                 check every JSON under assets/proj/fixtures/data/
-  validate.py --page tridrive            check <page>/static/data/* + manifest items, media, page HTML, budgets, stale assets
+  validate.py --page tridrive            check <page>/static/data/* + manifest items, media, page HTML, budgets, stale assets,
+                                         and the privacy gate over every <page>/static/* and static/can/** text file
   validate.py --file path.json [...]     check individual files (schema inferred from "schema")
-Exit code 1 on any failure. Mirrors Proj.assertShape() in assets/proj/proj.js — keep the two in sync."""
+Exit code 1 on any failure. Mirrors Proj.assertShape() in assets/proj/proj.js — keep the two in sync.
+Deny tokens (raw ids kept outside the repo, see common.deny_tokens / PROJPIPE_DENY_TOKENS) are matched exactly everywhere the
+privacy gate runs. FAIL lines name the rule, the count and a masked sample, never the raw match."""
 import argparse, base64, glob, json, math, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import CAPS, PATHS, scan_forbidden, denied, ffprobe
+from common import CAPS, FORBIDDEN, PATHS, scan_forbidden, denied, deny_tokens, ffprobe
+
+TEXT_EXT = (".js", ".mjs", ".css", ".json", ".geojson", ".txt", ".html", ".htm", ".svg", ".md", ".csv", ".tsv", ".yaml", ".yml", ".xml", ".vtt", ".srt")
+COORD_KEYS = {"pts", "coords", "bbox", "where_latlon", "latlon", "lat", "lon", "lng", "latitude", "longitude"}
+TIME_OF_DAY = re.compile(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}")
+_DENY = None
+
+def deny_list():
+    global _DENY
+    if _DENY is None: _DENY = sorted(deny_tokens(), key=len, reverse=True)
+    return _DENY
+
+def mask(s):
+    s = str(s)
+    return f"{s[:2]}…[{len(s)} chars]" if len(s) > 4 else "…"
+
+def redact(hits):
+    """[(rule, match), …] → 'rule ×n (e.g. ab…[16 chars]); …' — rule, count and a masked sample, never the raw match."""
+    by = {}
+    for rule, m in hits: by.setdefault(rule, []).append(m)
+    return "; ".join(f"{rule} ×{len(ms)} (e.g. {mask(ms[0])})" for rule, ms in by.items())
+
+def forbidden_hits(text):
+    """exact deny-token matches + the FORBIDDEN patterns (scan_forbidden)."""
+    hits = [("deny token", t) for t in deny_list() for _ in range(text.count(t))]
+    return hits + scan_forbidden(text)
+
+def scrub_line(s):
+    """last line of defence for anything printed: deny tokens and FORBIDDEN matches are masked."""
+    for t in deny_list(): s = s.replace(t, mask(t))
+    for _, rx in FORBIDDEN: s = rx.sub(lambda m: mask(m.group(0)), s)
+    return s
 
 def b64n(s, dtype): return len(base64.b64decode(s)) // np.dtype(dtype).itemsize
 def is_num(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
@@ -118,11 +152,50 @@ def check_file(path, kind=None):
     if denied(path): return [f"DENY_FILES match: {os.path.basename(path)}"]
     raw = open(path, encoding="utf8").read()
     if len(raw.encode()) > CAPS["json_bytes"] and not path.endswith("manifest.json"): P.append(f"{len(raw)//1024} KB > json cap")
-    hits = scan_forbidden(raw)
-    if hits: P.append(f"FORBIDDEN {hits[:4]}")
+    hits = forbidden_hits(raw)
+    if hits: P.append(f"FORBIDDEN {redact(hits)}")
     try: o = json.loads(raw)
     except Exception as e: return P + [f"invalid JSON: {e}"]
     return P + check_shape(o, kind)
+
+class _Lit(str):
+    """a JSON float kept as its literal text, so the number of decimals can be counted."""
+
+def _decimals(lit):
+    mant, _, exp = lit.lower().partition("e")
+    frac = mant.split(".", 1)[1] if "." in mant else ""
+    return max(0, len(frac) - (int(exp) if exp else 0))
+
+def _coord_decimals(o, under, bad):
+    if isinstance(o, dict):
+        for k, v in o.items(): _coord_decimals(v, under or k in COORD_KEYS, bad)
+    elif isinstance(o, list):
+        for v in o: _coord_decimals(v, under, bad)
+    elif under and isinstance(o, _Lit) and _decimals(o) > 3: bad.append(o)
+
+def is_text(path): return os.path.basename(path) == "SHA256SUMS" or path.lower().endswith(TEXT_EXT)
+
+def check_static_text(path, geo=False):
+    """privacy gate for a published text file (scripts, styles, checksums, data). CAN payloads in frames.json ("data": hex)
+    and the digests in SHA256SUMS are masked first; deny tokens match exactly; then the FORBIDDEN patterns. geo=True
+    (static/can/**): numbers under coordinate keys may have at most 3 decimals, and no time of day may appear."""
+    if denied(path): return [f"DENY_FILES match: {os.path.basename(path)}"]
+    try: text = open(path, encoding="utf8").read()
+    except UnicodeDecodeError: return ["not UTF-8 text"]
+    base = os.path.basename(path); P = []
+    if base == "frames.json": text = re.sub(r'"data"\s*:\s*"[0-9A-Fa-f]*"', '"data":"<hex>"', text)
+    if base == "SHA256SUMS": text = re.sub(r"\b[0-9a-f]{64}\b", "<sha256>", text)
+    hits = forbidden_hits(text)
+    if hits: P.append(f"FORBIDDEN {redact(hits)}")
+    if geo:
+        if base.endswith((".json", ".geojson")):
+            try:
+                bad = []; _coord_decimals(json.loads(text, parse_float=_Lit), False, bad)
+                if bad: P.append(f"{len(bad)} coordinate value(s) with more than 3 decimals")
+            except ValueError as e: P.append(f"invalid JSON: {e}")
+        n = len(TIME_OF_DAY.findall(text))
+        if n: P.append(f"{n} time-of-day value(s)")
+    return P
 
 def check_media(path):
     P = []
@@ -154,8 +227,18 @@ def check_page(page):
         if sz > cap: P[os.path.relpath(p, repo)] = [f"{sz//1024} KB > cap {cap//1024} KB"]
     html = os.path.join(root, "index.html")
     if os.path.exists(html):
-        hits = scan_forbidden(open(html, encoding="utf8").read())
-        if hits: P[os.path.relpath(html, repo)] = [f"FORBIDDEN {hits[:4]}"]
+        hits = forbidden_hits(open(html, encoding="utf8").read())
+        if hits: P[os.path.relpath(html, repo)] = [f"FORBIDDEN {redact(hits)}"]
+    # privacy gate over the published text files: <page>/static/* (top level) and everything under static/can/
+    static_dir = os.path.join(root, "static")
+    for p in sorted(glob.glob(os.path.join(static_dir, "*"))):
+        if os.path.isfile(p) and is_text(p):
+            pr = check_static_text(p)
+            if pr: P[os.path.relpath(p, repo)] = pr
+    for p in sorted(glob.glob(os.path.join(static_dir, "can", "**", "*"), recursive=True)):
+        if os.path.isfile(p) and is_text(p):
+            pr = check_static_text(p, geo=True)
+            if pr: P[os.path.relpath(p, repo)] = pr
     man = os.path.join(data_dir, "manifest.json")
     if os.path.exists(man):
         m = json.load(open(man))
@@ -194,7 +277,7 @@ def main():
         else: print(f"ok   {p}")
     if a.page: problems.update(check_page(a.page))
     if problems:
-        for k, v in problems.items(): print(f"FAIL {k}:"); [print(f"       - {x}") for x in v]
+        for k, v in problems.items(): print(scrub_line(f"FAIL {k}:")); [print(scrub_line(f"       - {x}")) for x in v]
         sys.exit(1)
     print("all checks passed")
 

@@ -18,7 +18,7 @@ sys.dont_write_bytecode = True      # the paper project is read-only: no __pycac
 import argparse, inspect, math, shutil
 import numpy as np
 import pandas as pd
-PAPER = os.environ.get("CANTRAJ_PAPER", "/home/USER/Desktop/Drive/DriveDNA/GPS")
+PAPER = os.environ.get("CANTRAJ_PAPER", os.path.expanduser("~/Desktop/Drive/DriveDNA/GPS"))
 HF = os.environ.get("CANTRAJ_HF", "/data/backup/DriveDNA-GPS_hf")
 BENCH = os.environ.get("CANTRAJ_BENCH", "/data/backup/DriveDNA-GPS_bench")
 WORK = os.environ.get("CANTRAJ_WORK", os.path.join(PATHS["work"], "cantraj"))

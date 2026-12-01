@@ -22,10 +22,10 @@ import numpy as np
 import pandas as pd
 
 sys.dont_write_bytecode = True           # the paper project is read-only: no __pycache__ writes from importing its modules
-PAPER = os.environ.get("CANTRAJ_PAPER", "/home/USER/Desktop/Drive/DriveDNA/GPS")
+PAPER = os.environ.get("CANTRAJ_PAPER", os.path.expanduser("~/Desktop/Drive/DriveDNA/GPS"))
 HF = os.environ.get("CANTRAJ_HF", "/data/backup/DriveDNA-GPS_hf")
 BENCH = os.environ.get("CANTRAJ_BENCH", "/data/backup/DriveDNA-GPS_bench")
-WORK = os.environ.get("CANTRAJ_WORK", "/home/USER/Desktop/Drive/web_showcase_proj/cantraj")
+WORK = os.environ.get("CANTRAJ_WORK", os.path.expanduser("~/Desktop/Drive/web_showcase_proj/cantraj"))
 sys.path.insert(0, os.path.join(PAPER, "src")); sys.path.insert(0, os.path.join(PAPER, "scripts"))
 import icde_tables as T   # noqa: E402  (MAIN, FOLDS, expected(): the paper's expected-episode rule)
 import icde_figures as F  # noqa: E402  (CDF_PANELS, LABEL_Y, HORIZON_PANELS, ade_vector(): the paper's own curve code)

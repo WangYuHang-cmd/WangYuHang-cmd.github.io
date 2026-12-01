@@ -10,7 +10,7 @@ import os, sys, json, glob, re, subprocess
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import write_json, num, nums, resample, b64_i16, b64_u16, h264, fit_cap, poster, lqip, ffprobe, CAPS
-ROOT = "/home/USER/Desktop/Drive/ADAS-TO"; OUT = sys.argv[1] if len(sys.argv) > 1 else "/data/datasets/temporary/web_showcase_proj/adasto/site"
+ROOT = os.path.expanduser("~/Desktop/Drive/ADAS-TO"); OUT = sys.argv[1] if len(sys.argv) > 1 else "/data/datasets/temporary/web_showcase_proj/adasto/site"
 DATA, MEDIA = os.path.join(OUT, "data"), os.path.join(OUT, "media"); os.makedirs(DATA, exist_ok=True); os.makedirs(MEDIA, exist_ok=True)
 def put(name, obj): n, _ = write_json(os.path.join(DATA, name), obj); print(f"  data  {name:26s} {n/1024:7.1f} KB")
 

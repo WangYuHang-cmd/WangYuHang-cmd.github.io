@@ -8,13 +8,18 @@ from common import PATHS, CAPS, write_json, carry_review, num, h264, fit_cap, po
 REPO = PATHS["repo"]; PAGE = os.path.join(REPO, "adasto"); DATA = os.path.join(PAGE, "static", "data"); MEDIA = os.path.join(PAGE, "static", "media"); IMG = os.path.join(PAGE, "static", "images")
 WORK = os.path.join(PATHS["work"], "adasto"); SITE = os.path.join(WORK, "site"); FIGS = os.path.join(WORK, "figs")
 for d in (DATA, MEDIA, WORK, FIGS): os.makedirs(d, exist_ok=True)
-HOST = "henry@LAB_HOST"; PW = os.path.expanduser("~/Desktop/LAB_HOST.txt"); REMOTE_SITE = "/data/datasets/temporary/web_showcase_proj/adasto/site/"; REMOTE_FIGS = "/home/USER/Desktop/Drive/ADAS-TO Paper/figs/"
+# lab server, used by --pull only: PROJPIPE_LAB_HOST=user@host; sshpass password file PROJPIPE_LAB_PASSFILE (default ~/.config/projpipe/lab.pass)
+HOST = os.environ.get("PROJPIPE_LAB_HOST"); PASSFILE = os.environ.get("PROJPIPE_LAB_PASSFILE", os.path.expanduser("~/.config/projpipe/lab.pass"))
+REMOTE_SITE = "/data/datasets/temporary/web_showcase_proj/adasto/site/"
+REMOTE_FIGS = os.environ.get("PROJPIPE_ADASTO_REMOTE_FIGS", "Desktop/Drive/ADAS-TO Paper/figs/")  # on the lab server; a relative scp path starts at the login's home (~/)
 ARXIV = "https://arxiv.org/abs/2603.06986v1"; TODAY = "2026-10-02"
 ap = argparse.ArgumentParser(); ap.add_argument("--pull", action="store_true"); ap.add_argument("--force", action="store_true"); A = ap.parse_args()
 FIG_NAMES = ["fig_dataset_overview.png", "fig_clip_structure.png", "fig_geo_distribution.png", "ttc_thw_scatter.png", "early_warning_advantage.png", "semantic_clustering.png", "action_sequence.png", "kinematic_signatures.png", "early_warning_demo.png", "speed_cdf.png"]
 if A.pull:
-    subprocess.run(["sshpass", "-f", PW, "rsync", "-az", "--delete", f"{HOST}:{REMOTE_SITE}", SITE + "/"], check=True)
-    subprocess.run(["sshpass", "-f", PW, "scp", "-q"] + [f"{HOST}:{REMOTE_FIGS}{n}" for n in FIG_NAMES] + [FIGS + "/"], check=True)
+    if not HOST: sys.exit("adasto_export.py --pull: set PROJPIPE_LAB_HOST=user@host for the lab server (password file: PROJPIPE_LAB_PASSFILE, default ~/.config/projpipe/lab.pass)")
+    if not os.path.isfile(PASSFILE): sys.exit(f"adasto_export.py --pull: password file {PASSFILE} not found (set PROJPIPE_LAB_PASSFILE)")
+    subprocess.run(["sshpass", "-f", PASSFILE, "rsync", "-az", "--delete", f"{HOST}:{REMOTE_SITE}", SITE + "/"], check=True)
+    subprocess.run(["sshpass", "-f", PASSFILE, "scp", "-q"] + [f"{HOST}:{REMOTE_FIGS}{n}" for n in FIG_NAMES] + [FIGS + "/"], check=True)
 files, items = {}, {}
 def put(key, name, obj, first_view=False):
     p = os.path.join(DATA, name); n, h = write_json(p, obj); files[key] = {"path": "static/data/" + name, "sha256": h, "bytes": n, "first_view": first_view}; print(f"  data  {name:26s} {n/1024:7.1f} KB")
@@ -64,8 +69,8 @@ sources = [
     {"id": "arxiv-abs", "kind": "arxiv", "url": ARXIV, "version": "v1", "date": "2026-03-07", "locator": "Abstract", "quote": "15,659 takeover-centered 20 s clips from 327 drivers across 22 vehicle brands"},
     {"id": "arxiv-critical", "kind": "arxiv", "url": ARXIV, "version": "v1", "date": "2026-03-07", "locator": "Abstract", "quote": "a long tail of 285 safety-critical cases"},
     {"id": "arxiv-cues", "kind": "arxiv", "url": ARXIV, "version": "v1", "date": "2026-03-07", "locator": "Abstract", "quote": "59.3% of critical clips contain actionable visual cues at least 3 seconds before the takeover"},
-    {"id": "hf-adasto", "kind": "hf-card", "url": "https://huggingface.co/datasets/HenryYHW/ADAS-TO", "date": TODAY, "locator": "dataset card", "quote": "16,446"},
-    {"id": "hf-license", "kind": "hf-api", "url": "https://huggingface.co/datasets/HenryYHW/ADAS-TO", "date": TODAY, "locator": "API: cardData.license", "quote": "cc-by-nc-4.0"},
+    {"id": "hf-adasto", "kind": "hf-card", "url": "https://huggingface.co/datasets/MOTIF-Lab/ADAS-TO", "date": TODAY, "locator": "dataset card", "quote": "16,446"},
+    {"id": "hf-license", "kind": "hf-api", "url": "https://huggingface.co/datasets/MOTIF-Lab/ADAS-TO", "date": TODAY, "locator": "API: cardData.license", "quote": "cc-by-nc-4.0"},
     {"id": "rel-tables", "kind": "log", "url": None, "date": TODAY, "locator": "release-v2 annotation and feature tables", "quote": f"{comp['clips']:,} clips · {comp['drivers']} drivers · {comp['models']} models · {comp['routes']:,} routes"},
     {"id": "rel-traj", "kind": "log", "url": None, "date": TODAY, "locator": "cover-takeover trajectories (6,218 clips, −10…+10 s)", "quote": "quantile bands per trigger; long tail of min TTC vs min THW"}]
 put("sources", "sources.json", {"schema": "sources/1", "sources": sources})
