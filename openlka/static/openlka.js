@@ -161,6 +161,7 @@
 
   /* ---------- inline looping videos: play when visible ---------- */
   var loops = $$('.tile--video video');
+  if (reduce || !('IntersectionObserver' in window)) loops.forEach(function (v) { v.controls = true; }); // no autoplay: let visitors start them
   if (!reduce && 'IntersectionObserver' in window) {
     var vo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

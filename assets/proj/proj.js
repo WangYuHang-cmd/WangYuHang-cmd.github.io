@@ -777,6 +777,30 @@
     var trig = $$('[data-video]'); if (!trig.length) return; var m = makeModal('pj-modal--video'), panel = el('div', 'pj-modal__panel'), head = el('div', 'pj-modal__head'), h = el('h3'), close = el('button', 'iconbtn'); close.type = 'button'; close.setAttribute('data-close', ''); close.setAttribute('aria-label', 'Close'); close.innerHTML = closeSvg; head.appendChild(h); head.appendChild(close); var media = el('div', 'pj-modal__media'), cap = el('p', 'pj-modal__cap'); panel.appendChild(head); panel.appendChild(media); panel.appendChild(cap); m.appendChild(panel); m.setAttribute('aria-label', 'Video');
     trig.forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); h.textContent = b.getAttribute('data-title') || b.textContent.trim(); cap.textContent = b.getAttribute('data-caption') || ''; media.style.setProperty('--ar', b.getAttribute('data-ar') || '16/9'); media.innerHTML = ''; var v = el('video'); v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; if (b.getAttribute('data-poster')) v.poster = b.getAttribute('data-poster'); v.src = b.getAttribute('data-video'); v.setAttribute('aria-label', h.textContent); media.appendChild(v); openModal(m); if (!reduced()) { var p = v.play(); if (p && p.catch) p.catch(function () { var t = el('button', 'pj-modal__tap', 'Tap to play'); t.type = 'button'; t.addEventListener('click', function () { v.play(); t.remove(); }); media.appendChild(t); }); } }); });
   }
+  function initClips() { // standalone clips: <figure class="pj-media"><video> outside any widget or modal trigger
+    var vids = $$('figure.pj-media > video').filter(function (v) { return !v.closest('[data-widget]') && !v.closest('[data-video]') && !v.hasAttribute('controls'); });
+    if (!vids.length) return;
+    var manual = reduced() || saveData() || win.innerWidth < 768 || !('IntersectionObserver' in win); // these get native controls instead of autoplay
+    vids.forEach(function (v) {
+      var fig = v.parentNode, cap = $('figcaption', fig);
+      v.muted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; v.setAttribute('playsinline', '');
+      if (manual) { v.controls = true; return; }
+      var user = null; // null: follow visibility; true/false: the visitor played/paused it
+      var badge = el('span', 'pj-clip__play'); badge.setAttribute('aria-hidden', 'true'); fig.appendChild(badge); fig.classList.add('pj-clip');
+      v.tabIndex = 0; v.setAttribute('role', 'button');
+      if (!v.getAttribute('aria-label')) v.setAttribute('aria-label', 'Play or pause clip' + (cap ? ': ' + cap.textContent.trim() : ''));
+      function play() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.controls = true; }); }
+      function toggle() { if (v.paused) { user = true; play(); } else { user = false; v.pause(); } }
+      v.addEventListener('click', toggle);
+      badge.addEventListener('click', toggle);
+      v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      v.addEventListener('play', function () { fig.classList.add('is-playing'); });
+      v.addEventListener('pause', function () { fig.classList.remove('is-playing'); });
+      new IntersectionObserver(function (es) { var e = es[es.length - 1];
+        if (e.intersectionRatio >= 0.5) { if (user !== false && !modalOpen()) play(); } else if (!v.paused) v.pause();
+      }, { threshold: [0, 0.5] }).observe(v);
+    });
+  }
   function initBib() { $$('.bib').forEach(function (bib) { var btn = $('button', bib), pre = $('pre', bib); if (!btn || !pre) return; btn.addEventListener('click', function () { var text = pre.textContent, lbl = $('span', btn) || btn, orig = lbl.textContent; function done() { btn.classList.add('copied'); lbl.textContent = 'Copied'; setTimeout(function () { btn.classList.remove('copied'); lbl.textContent = orig; }, 2000); } function fb() { var ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); done(); } catch (e) { /* ignore */ } doc.body.removeChild(ta); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fb); else fb(); }); }); }
   function initStatLinks() { // proof stats → finding cards (.is-hit ring)
     function hit() { var id = location.hash.slice(1), t = id && doc.getElementById(id); if (!t || !t.classList.contains('finding')) return; t.classList.add('is-hit'); setTimeout(function () { t.classList.remove('is-hit'); }, 1800); }
@@ -800,7 +824,7 @@
   /* ====================================================================== boot */
   function init() {
     doc.documentElement.classList.remove('no-js');
-    initNav(); initReveal(); initCount(); initTabs(); initTilt(); initLightbox(); initVideoModal(); initBib(); initStatLinks(); initSources(); initHeroStage(); bootAll(doc);
+    initNav(); initReveal(); initCount(); initTabs(); initTilt(); initLightbox(); initVideoModal(); initClips(); initBib(); initStatLinks(); initSources(); initHeroStage(); bootAll(doc);
     mqReduce.addEventListener && mqReduce.addEventListener('change', function () { instances.forEach(function (w) { w.onVisibility(); }); });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
