@@ -36,7 +36,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import PATHS  # noqa: E402
 
-TRANSFORM = "openlka_privacy/1"
+TRANSFORM = "openlka_privacy/2"   # /2: frames.json restricted to decoded, non-sensitive messages
 BUNDLE = os.path.join(PATHS["repo"], "openlka", "static", "can")
 PAGE_DIR = os.path.join(PATHS["repo"], "openlka")
 STATE_DIR = os.path.join(PATHS["work"], "openlka_privacy")
@@ -53,7 +53,12 @@ DP, RDP_DEG, PRE_RDP_DEG = 3, 0.0005, 0.0002
 TRACK_GUARD_M = 1500.0                     # clip tracks this close to their route's raw ends are withheld
 EARTH_R = 6371000.0
 TOP_TRANSFORMED = ("index.json", "dongles.json", "routes_map.json")
-CLIP_TRANSFORMED = ("meta.json", "track.json", "signals.json")
+CLIP_TRANSFORMED = ("meta.json", "track.json", "signals.json", "frames.json")
+# CAN frames: only frames a DBC decoded are published (undecoded payloads cannot be vetted — e.g. Hyundai/Kia CAN-FD
+# 0x4EB LOCAL_TIME2 carries the wall-clock time), and decoded messages/signals that can carry time, position, odometer
+# or identity are dropped as well.
+SENSITIVE_MSG_RX = re.compile(r"TIME|CLOCK|DATE|GPS|GNSS|NAV|ODO|MILEAGE|VIN|SERIAL|UI_SETTING", re.I)
+SENSITIVE_SIG_RX = re.compile(r"TIME|CLOCK|HOUR|MINUTE|SECOND|DATE|YEAR|MONTH|DAY|GPS|GNSS|LATITUDE|LONGITUDE|ODO|MILEAGE|VIN|SERIAL", re.I)
 COORD_KEYS = {"pts", "coords", "bbox", "where_latlon", "latlon", "lat", "lon", "lng", "latitude", "longitude"}
 DATETIME_RX = re.compile(r"(\d{4}-\d{2}-\d{2})[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?")
 TSROUTE_RX = re.compile(r"(\d{4}-\d{2}-\d{2})--\d{2}-\d{2}-\d{2}")
@@ -434,7 +439,17 @@ def transform(snap, state, opts):
             s = copy.deepcopy(J[sp]); s.pop("t0_route_s", None)
             s["privacy"] = {"transform": TRANSFORM}
             out[sp] = dumps(scrub(s))
-        for rel in (tp, sp):
+        fp = os.path.join(cid, "frames.json")
+        if fp in J:
+            fo = copy.deepcopy(J[fp]); fr = fo.get("frames") or []
+            keep = [f for f in fr if isinstance(f, dict) and f.get("msg") and not SENSITIVE_MSG_RX.search(str(f["msg"]))
+                    and not any(SENSITIVE_SIG_RX.search(str(k)) for k in (f.get("signals") or {}))]
+            fo["frames"] = keep
+            fo["privacy"] = {"transform": TRANSFORM, "note": "only DBC-decoded frames; clock, position, odometer and identity "
+                             "messages removed", "frames_removed": len(fr) - len(keep)}
+            out[fp] = dumps(scrub(fo))
+            rep.setdefault("frames_removed", {})[cid] = len(fr) - len(keep)
+        for rel in (tp, sp, fp):
             if out.get(rel) is not None: sizes[rel], shas[rel] = len(out[rel]), sha256b(out[rel])
         m = metas.get(cid)
         if m is not None:
@@ -452,7 +467,7 @@ def transform(snap, state, opts):
             if cid in withheld:
                 if "track" in files: files["track"] = None
                 by.pop("track", None); sh.pop("track", None)
-            for k, rel in (("track", tp), ("signals", sp)):
+            for k, rel in (("track", tp), ("signals", sp), ("frames", fp)):
                 if rel in sizes: by[k], sh[k] = sizes[rel], shas[rel]
             m.setdefault("privacy", {})["transform"] = TRANSFORM
             out[os.path.join(cid, "meta.json")] = dumps(scrub(m), meta=True)
@@ -464,8 +479,9 @@ def transform(snap, state, opts):
         if c.get("start_eastern"): c["start_eastern"] = str(c["start_eastern"])[:10]
         for k in ("where_latlon", "t_route", "segments"): c.pop(k, None)
         if c["id"] in withheld: c.setdefault("files", {})["track"] = None
-        sp = os.path.join(c["id"], "signals.json")
-        if sp in sizes and isinstance(c.get("bytes"), dict) and "signals" in c["bytes"]: c["bytes"]["signals"] = sizes[sp]
+        for k in ("signals", "frames"):
+            rp = os.path.join(c["id"], k + ".json")
+            if rp in sizes and isinstance(c.get("bytes"), dict) and k in c["bytes"]: c["bytes"][k] = sizes[rp]
     o["privacy"] = {"transform": TRANSFORM, "spec": "literal" if opts["literal"] else "default",
                     "note": "recorders and routes pseudonymised, times cut to dates, GPS rounded to 3 dp (~100 m), route-map ends trimmed",
                     "tracks_withheld": sorted(withheld), "tracks_kept_on_request": sorted(keep_req)}
@@ -584,6 +600,8 @@ def cmd_apply(a):
     print(f"route map: {sum(s['kept'] for s in rep['recorders'].values())} of {sum(s['kept'] + s['dropped'] for s in rep['recorders'].values())} "
           f"routes kept; drop reasons {rep['drop_reasons'] or '{}'}; {mode}")
     for cid, why in rep["withheld"]: print(f"clip track withheld: {cid} ({why})")
+    fr_rm = rep.get("frames_removed") or {}
+    if fr_rm: print(f"CAN frames removed (undecoded or sensitive): {sum(fr_rm.values())} across {len(fr_rm)} clip(s)")
     print(f"scrub safety net rewrote {rep['scrub_hits']} string(s); {n_w} file(s) written, {n_d} deleted; deny list: {n_tok} tokens")
     return 0 if self_check(verbose=True) else 1
 
@@ -660,6 +678,14 @@ def self_check(verbose=True):
             n_tod += len(re.findall(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}", txt)) + len(TSROUTE_RX.findall(txt))
     if n_dp: fail(f"coordinates with more than {DP} decimals: {n_dp}")
     if n_tod: fail(f"time-of-day values: {n_tod}")
+    # 3b. CAN frames: only decoded, non-sensitive messages (undecoded payloads may carry clock/odometer/identity data)
+    n_fr_bad = 0
+    for rel in rels:
+        if not rel.endswith("frames.json"): continue
+        for f in json.loads(data[rel]).get("frames") or []:
+            if (not f.get("msg") or SENSITIVE_MSG_RX.search(str(f.get("msg")))
+                    or any(SENSITIVE_SIG_RX.search(str(k)) for k in (f.get("signals") or {}))): n_fr_bad += 1
+    if n_fr_bad: fail(f"frames.json: {n_fr_bad} undecoded or sensitive CAN frame(s)")
     # 4. route map geometry against the raw ends, the keyed trims and the zones
     rev = {r[2]: (r[0], r[1]) for r in state.get("routes", [])}
     recs = state.get("recorders", {}); rec_rev = {v: k for k, v in recs.items()}

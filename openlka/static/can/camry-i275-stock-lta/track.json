@@ -1,0 +1,1 @@
+{"version":1,"clip":"camry-i275-stock-lta","hz":1,"source":"gpsLocation","bbox":[-82.429,28.108,-82.416,28.13],"pts":[[-0.32,28.13,-82.416],[69.59,28.112,-82.425],[89.67,28.108,-82.429]],"privacy":{"transform":"openlka_privacy/2","note":"thinned (RDP 0.0002 deg), positions rounded to 3 dp (~100 m), repeats collapsed, RDP 0.0005 deg; altitude, speed, bearing and lka_on dropped"}}

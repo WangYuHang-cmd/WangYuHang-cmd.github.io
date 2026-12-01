@@ -1,0 +1,1 @@
+{"version":1,"clip":"tiguan-i4-stock-hca","hz":1,"source":"gpsLocation","bbox":[-82.083,28.036,-82.05,28.037],"pts":[[-0.47,28.037,-82.083],[90.43,28.036,-82.05]],"privacy":{"transform":"openlka_privacy/2","note":"thinned (RDP 0.0002 deg), positions rounded to 3 dp (~100 m), repeats collapsed, RDP 0.0005 deg; altitude, speed, bearing and lka_on dropped"}}

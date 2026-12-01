@@ -1,0 +1,1 @@
+{"version":1,"clip":"ev6-i275-stock-lfa","hz":1,"source":"gpsLocation","bbox":[-82.391,28.176,-82.382,28.198],"pts":[[-0.21,28.176,-82.391],[89.79,28.198,-82.382]],"privacy":{"transform":"openlka_privacy/2","note":"thinned (RDP 0.0002 deg), positions rounded to 3 dp (~100 m), repeats collapsed, RDP 0.0005 deg; altitude, speed, bearing and lka_on dropped"}}

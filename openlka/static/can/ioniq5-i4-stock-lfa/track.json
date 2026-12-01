@@ -1,0 +1,1 @@
+{"version":1,"clip":"ioniq5-i4-stock-lfa","hz":1,"source":"gpsLocation","bbox":[-81.997,28.065,-81.976,28.081],"pts":[[0.12,28.065,-81.997],[90.12,28.081,-81.976]],"privacy":{"transform":"openlka_privacy/2","note":"thinned (RDP 0.0002 deg), positions rounded to 3 dp (~100 m), repeats collapsed, RDP 0.0005 deg; altitude, speed, bearing and lka_on dropped"}}
