@@ -1,4 +1,4 @@
-# Single source of truth for every number published on the five project pages (dev-time; check_pages.py compares page HTML against it).
+# Single source of truth for every number published on the nine project pages (dev-time; check_pages.py compares page HTML against it).
 # source: arxiv:<id>v<N> | hf:<repo>#README | hf-api:<repo> | log:<what> ; tag: in the paper | latest release ; pinned 2026-10-02.
 tridrive:
   aide_mpjpe:        {value: 48.05, fmt: "0.00", unit: All-MPJPE, source: arxiv:2609.33000v1, tag: in the paper, locator: Abstract}
@@ -32,11 +32,11 @@ adasto:
   brands:            {value: 22, fmt: "0", source: arxiv:2603.06986v1, tag: in the paper}
   critical:          {value: 285, fmt: "0", source: arxiv:2603.06986v1, tag: in the paper, note: 173 low-TTC + 127 low-THW − 15 both}
   early_cue_pct:     {value: 59.3, fmt: "0.0", unit: "%", source: arxiv:2603.06986v1, tag: in the paper}
-  v2_clips:          {value: 16446, fmt: "0,0", source: hf:HenryYHW/ADAS-TO#README, tag: latest release}
-  v2_drivers:        {value: 364, fmt: "0", source: hf:HenryYHW/ADAS-TO#README, tag: latest release}
-  v2_models:         {value: 179, fmt: "0", source: hf:HenryYHW/ADAS-TO#README, tag: latest release}
-  v2_routes:         {value: 2585, fmt: "0,0", source: hf:HenryYHW/ADAS-TO#README, tag: latest release}
-  reviewed_critical: {value: 749, fmt: "0", source: hf:HenryYHW/ADAS-TO#README, tag: latest release}
+  v2_clips:          {value: 16446, fmt: "0,0", source: hf:MOTIF-Lab/ADAS-TO#README, tag: latest release}
+  v2_drivers:        {value: 364, fmt: "0", source: hf:MOTIF-Lab/ADAS-TO#README, tag: latest release}
+  v2_models:         {value: 179, fmt: "0", source: hf:MOTIF-Lab/ADAS-TO#README, tag: latest release}
+  v2_routes:         {value: 2585, fmt: "0,0", source: hf:MOTIF-Lab/ADAS-TO#README, tag: latest release}
+  reviewed_critical: {value: 749, fmt: "0", source: hf:MOTIF-Lab/ADAS-TO#README, tag: latest release}
 drivedna:
   drives:            {value: 4121, fmt: "0,0", source: arxiv:2607.23822v1, tag: in the paper, locator: Abstract}
   drivers:           {value: 465, fmt: "0", source: arxiv:2607.23822v1, tag: in the paper}
@@ -48,7 +48,7 @@ drivedna:
   auroc_best:        {value: 0.935, fmt: ".000", source: arxiv:2607.23822v1, tag: in the paper, note: PatchTST+SupCon}
   auroc_desc:        {value: 0.707, fmt: ".000", source: arxiv:2607.23822v1, tag: in the paper, note: descriptors}
   route_x_chance:    {value: 347, fmt: "0", unit: ×, source: arxiv:2607.23822v1, tag: in the paper, note: CAN 197×}
-  sample_drives:     {value: 63, fmt: "0", source: hf:HenryYHW/DriveDNA-Sample#README, tag: latest release, note: 56.2 h · 14 models}
+  sample_drives:     {value: 63, fmt: "0", source: hf:MOTIF-Lab/DriveDNA-Sample#README, tag: latest release, note: 56.2 h · 14 models}
 drivemotion:
   hours_release:     {value: 400, fmt: "0", unit: h, source: hf:HenryYHW/DriveMotion#README, tag: latest release}
   hours_paper:       {value: 393, fmt: "0", unit: h, source: arxiv:2609.08117v1, tag: in the paper, locator: Abstract}

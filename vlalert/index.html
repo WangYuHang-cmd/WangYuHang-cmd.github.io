@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="title" content="Observe Before You Alert: Adaptive Driver Alerting with Vision–Language Models">
   <meta name="description" content="VLAlert-Bench unifies six driving-event datasets into a per-tick decision task — SILENT, OBSERVE, or ALERT — with 13,534 videos and 192,892 one-second labeled ticks.">
   <meta name="keywords" content="driving alert, collision anticipation, vision-language, benchmark, ADAS, driver warning, autonomous driving, safety">
   <meta name="author" content="Yuhang Wang, Lingyao Li, Hao Zhou">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wangyuhang-cmd.github.io/vlalert/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="University of South Florida · MOTIF-Lab">
@@ -28,32 +28,32 @@
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="Conference on Robot Learning (CoRL)">
   <meta name="citation_arxiv_id" content="2609.08130">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.08130">
 
   <title>Observe Before You Alert · VLAlert</title>
 
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  <link rel="icon" href="/images/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/projectpage-lib/css/bulma.min.css">
   <link rel="stylesheet" href="/projectpage-lib/css/index.css">
   <link rel="preload" href="/projectpage-lib/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/projectpage-lib/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="/projectpage-lib/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link rel="stylesheet" href="/projectpage-lib/css/bulma-carousel.min.css">
     <link rel="stylesheet" href="/projectpage-lib/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="/projectpage-lib/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="/projectpage-lib/js/fontawesome.all.min.js"></script>
   <script defer src="/projectpage-lib/js/bulma-carousel.min.js"></script>
   <script defer src="/projectpage-lib/js/bulma-slider.min.js"></script>
   <script defer src="/projectpage-lib/js/index.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","headline":"Observe Before You Alert: Adaptive Driver Alerting with Vision–Language Models","author":[{"@type":"Person","name":"Yuhang Wang"},{"@type":"Person","name":"Lingyao Li"},{"@type":"Person","name":"Hao Zhou"}],"datePublished":"2026","url":"https://wangyuhang-cmd.github.io/vlalert/","sameAs":"https://arxiv.org/abs/2609.08130","image":"https://wangyuhang-cmd.github.io/vlalert/static/images/vlalert_pipeline.png","publisher":{"@type":"Organization","name":"University of South Florida · MOTIF-Lab"}},{"@type":"Dataset","name":"VLAlert-Bench","description":"Six driving-event datasets unified into one per-tick alert decision task (SILENT, OBSERVE or ALERT): 13,534 videos across five splits and 192,892 one-second labeled ticks, with per-frame action labels and split manifests.","url":"https://wangyuhang-cmd.github.io/vlalert/","sameAs":["https://arxiv.org/abs/2609.08130","https://huggingface.co/datasets/HenryYHW/VLAlert"],"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"University of South Florida · MOTIF-Lab"},"distribution":[{"@type":"DataDownload","encodingFormat":"video/mp4","contentUrl":"https://huggingface.co/datasets/HenryYHW/VLAlert"}]}]}</script>
   <style>
     .home-link{position:fixed;top:16px;left:16px;z-index:40;background:#2563eb;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem;box-shadow:0 2px 10px rgba(0,0,0,.15);text-decoration:none}
     .home-link:hover{background:#1d4ed8;color:#fff}
+    svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em;flex-shrink:0}
     .teaser-img{display:block;margin:0 auto;max-width:100%;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
     .stat-band{display:flex;flex-wrap:wrap;justify-content:center;gap:2.2rem;margin:1.5rem 0 .5rem}
     .stat{text-align:center;min-width:120px}
@@ -61,9 +61,10 @@
     .stat .lbl{font-size:.85rem;color:#4a4a4a;text-transform:uppercase;letter-spacing:.03em}
     .gif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1.2rem}
     .gif-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.10)}
-    .gif-card img{display:block;width:100%;height:auto}
+    .gif-card img,.gif-card video{display:block;width:100%;height:auto}
     .gif-card .cap{padding:.6rem .8rem;font-size:.9rem;color:#363636}
-  
+    .footer .site-links a{margin:0 .4rem;font-weight:600}
+
     /* ---- cinematic dark hero (design system v2) ---- */
     .hero-dark{background:radial-gradient(1200px 500px at 70% -10%,rgba(37,99,235,.35),transparent 60%),linear-gradient(160deg,#0a1428 0%,#0f2044 55%,#0a1428 100%);color:#fff;position:relative;overflow:hidden}
     .hero-dark::after{content:"";position:absolute;inset:0;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path d="M0 59h60M59 0v60" stroke="%23ffffff09" stroke-width="1"/></svg>');pointer-events:none}
@@ -78,8 +79,8 @@
     .filmstrip.single{grid-template-columns:minmax(0,860px);justify-content:center}
     .film-card{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease;border:1px solid rgba(255,255,255,.14);background:#fff}
     .film-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 50px rgba(37,99,235,.35)}
-    .film-card img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
-    .filmstrip.single .film-card img{aspect-ratio:auto;object-fit:contain}
+    .film-card img,.film-card video{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+    .filmstrip.single .film-card img,.filmstrip.single .film-card video{aspect-ratio:auto;object-fit:contain}
     .film-card .tag-cap{position:absolute;left:0;right:0;bottom:0;padding:.5rem .8rem;font-size:.82rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));letter-spacing:.02em}
     .film-card .rec{position:absolute;top:.55rem;left:.7rem;font-size:.7rem;font-weight:700;color:#fff;background:rgba(220,38,38,.92);border-radius:6px;padding:.15rem .5rem;letter-spacing:.06em;z-index:2}
     .hero-tagline{color:#c7d5ef;font-size:1.12rem;max-width:760px;margin:1.4rem auto 0;text-align:center}
@@ -101,20 +102,22 @@
 <body>
   <div id="site-nav"></div>
   <script defer src="/assets/dark/nav.js"></script>
-  <noscript><a class="home-link" href="/"><i class="fas fa-arrow-left"></i>&nbsp; Yuhang Wang</a></noscript>
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+  <noscript><a class="home-link" href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>&nbsp; Yuhang Wang</a></noscript>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
 
   <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="More works"><i class="fas fa-flask"></i> More Works <i class="fas fa-chevron-down dropdown-arrow"></i></button>
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="More works"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.6 19a1.4 1.4 0 0 0 1.2 2h12.4a1.4 1.4 0 0 0 1.2-2L14 9V3M7.3 15h9.4"/></svg> More Works <svg class="ic dropdown-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header"><h4>More Works</h4><button class="close-btn" onclick="toggleMoreWorks()"><i class="fas fa-times"></i></button></div>
+      <div class="dropdown-header"><h4>More Works</h4><button class="close-btn" onclick="toggleMoreWorks()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
       <div class="works-list">
-        <a href="/tridrive/" class="work-item"><div class="work-info"><h5>TriDrive</h5><p>Joint driver, vehicle and road modeling for human-centered driving.</p><span class="work-venue">arXiv 2026</span></div><i class="fas fa-external-link-alt"></i></a>
-        <a href="/adasto/" class="work-item"><div class="work-info"><h5>ADAS-TO</h5><p>15k+ real-world ADAS takeover events with multimodal signals.</p><span class="work-venue">IEEE ITSC 2026</span></div><i class="fas fa-external-link-alt"></i></a>
-        <a href="/openlka/" class="work-item"><div class="work-info"><h5>OpenLKA</h5><p>Open dataset of Lane Keeping Assist from 62 production vehicles.</p><span class="work-venue">IEEE ITSC 2025</span></div><i class="fas fa-external-link-alt"></i></a>
-        <a href="/drivemotion/" class="work-item"><div class="work-info"><h5>DriveMotion</h5><p>Driver body-motion forecasting benchmark.</p><span class="work-venue">IEEE/CVF WACV 2027</span></div><i class="fas fa-external-link-alt"></i></a>
-        <a href="/vtt/" class="work-item"><div class="work-info"><h5>VTT</h5><p>Vehicle size and powertrain from motion, for car models never seen in training.</p><span class="work-venue">IEEE IV 2027 · in submission</span></div><i class="fas fa-external-link-alt"></i></a>
-        <a href="/cantraj/" class="work-item"><div class="work-info"><h5>CANTraj</h5><p>Trajectory recovery from CAN signals: paired CAN and GNSS drives and a benchmark of re-implemented attacks.</p><span class="work-venue">paper under review · 2026</span></div><i class="fas fa-external-link-alt"></i></a>
+        <a href="/tridrive/" class="work-item"><div class="work-info"><h5>TriDrive</h5><p>Joint driver, vehicle and road modeling for human-centered driving.</p><span class="work-venue">arXiv 2026</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/adasto/" class="work-item"><div class="work-info"><h5>ADAS-TO</h5><p>15k+ real-world ADAS takeover events with multimodal signals.</p><span class="work-venue">IEEE ITSC 2026</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/openlka/" class="work-item"><div class="work-info"><h5>OpenLKA</h5><p>Open dataset of Lane Keeping Assist from 62 production vehicles.</p><span class="work-venue">IEEE ITSC 2025</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/drivemotion/" class="work-item"><div class="work-info"><h5>DriveMotion</h5><p>Driver body-motion forecasting benchmark.</p><span class="work-venue">IEEE/CVF WACV 2027</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/baton/" class="work-item"><div class="work-info"><h5>BATON</h5><p>Bidirectional control transitions: handovers and takeovers on synchronized road, cabin and CAN streams.</p><span class="work-venue">KDD 2027</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/drivedna/" class="work-item"><div class="work-info"><h5>DriveDNA</h5><p>Driver re-identification benchmark that separates the driver from vehicle, route and condition shortcuts.</p><span class="work-venue">KDD 2027</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/vtt/" class="work-item"><div class="work-info"><h5>VTT</h5><p>Vehicle size and powertrain from motion, for car models never seen in training.</p><span class="work-venue">IEEE IV 2027 (submitted)</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+        <a href="/cantraj/" class="work-item"><div class="work-info"><h5>CANTraj</h5><p>Trajectory recovery from CAN signals: paired CAN and GNSS drives and a benchmark of re-implemented attacks.</p><span class="work-venue">paper under review · 2026</span></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
       </div>
     </div>
   </div>
@@ -138,23 +141,23 @@
             </div>
             <div class="column has-text-centered">
               <div class="publication-links">
-                <span class="link-block"><a href="/file/Observe_Before_You_Alert.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
-                <span class="link-block"><a href="https://arxiv.org/abs/2609.08130" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
-                <span class="link-block"><a href="https://huggingface.co/datasets/HenryYHW/VLAlert" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon">🤗</span><span>Dataset</span></a></span>
+                <span class="link-block"><a href="https://arxiv.org/pdf/2609.08130" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><span>Paper</span></a></span>
+                <span class="link-block"><a href="https://arxiv.org/abs/2609.08130" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+                <span class="link-block"><a href="https://huggingface.co/datasets/HenryYHW/VLAlert" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon">🤗</span><span>Dataset</span></a></span>
               </div>
             </div>
             <div class="filmstrip">
-              <div class="film-card"><span class='rec'>● REC</span><img src="static/images/vlalert_demo1.gif" alt="Per-tick alert decision"/><div class="tag-cap">Per-tick alert decision</div></div>
-              <div class="film-card"><span class='rec'>● REC</span><img src="static/images/vlalert_demo3.gif" alt="OBSERVE &rarr; ALERT escalation"/><div class="tag-cap">OBSERVE &rarr; ALERT escalation</div></div>
-              <div class="film-card"><span class='rec'>● REC</span><img src="static/images/vlalert_demo9.gif" alt="Hazard-driven ALERT"/><div class="tag-cap">Hazard-driven ALERT</div></div>
+              <div class="film-card"><span class='rec'>● REC</span><video autoplay muted loop playsinline preload="metadata" poster="static/media/vlalert_demo1_poster.jpg" src="static/media/vlalert_demo1.mp4" width="520" height="440" aria-label="Per-tick alert decision"></video><div class="tag-cap">Per-tick alert decision</div></div>
+              <div class="film-card"><span class='rec'>● REC</span><video autoplay muted loop playsinline preload="metadata" poster="static/media/vlalert_demo3_poster.jpg" src="static/media/vlalert_demo3.mp4" width="560" height="474" aria-label="OBSERVE to ALERT escalation"></video><div class="tag-cap">OBSERVE &rarr; ALERT escalation</div></div>
+              <div class="film-card"><span class='rec'>● REC</span><video autoplay muted loop playsinline preload="metadata" poster="static/media/vlalert_demo9_poster.jpg" src="static/media/vlalert_demo9.mp4" width="520" height="370" aria-label="Hazard-driven ALERT"></video><div class="tag-cap">Hazard-driven ALERT</div></div>
             </div>
 
             <p class="hero-tagline">A unified per-tick benchmark for deciding when a driving system should stay <b>SILENT</b>, <b>OBSERVE</b>, or <b>ALERT</b>.</p>
             <div class="stat-band">
-              <div class="stat"><div class="num" data-count="13534">0</div><div class="lbl">videos</div></div>
-              <div class="stat"><div class="num" data-count="192892">0</div><div class="lbl">1-s ticks</div></div>
-              <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">alert actions</div></div>
-              <div class="stat"><div class="num" data-count="6">0</div><div class="lbl">source datasets</div></div>
+              <div class="stat"><div class="num" data-count="13534">13,534</div><div class="lbl">videos</div></div>
+              <div class="stat"><div class="num" data-count="192892">192,892</div><div class="lbl">1-s ticks</div></div>
+              <div class="stat"><div class="num" data-count="3">3</div><div class="lbl">alert actions</div></div>
+              <div class="stat"><div class="num" data-count="6">6</div><div class="lbl">source datasets</div></div>
             </div>
 
           </div>
@@ -167,7 +170,7 @@
     <div class="container is-max-desktop">
       <div class="hero-body">
         <img class="teaser-img" src="static/images/vlalert_pipeline.png" alt="VLAlert pipeline" loading="lazy"/>
-        
+
         </div></div>
       </div>
     </div>
@@ -210,16 +213,16 @@
       <h2 class="title is-3 has-text-centered"><span class="section-title-accent">Demos</span></h2>
       <p class="has-text-centered content">Per-tick alert decisions on real driving-event footage.</p>
       <div class="gif-grid">
-        <div class="gif-card"><img src="static/images/vlalert_demo1.gif" alt="Demo 1" loading="lazy"/><div class="cap">Alert decision on an approaching hazard.</div></div>
-        <div class="gif-card"><img src="static/images/vlalert_demo3.gif" alt="Demo 3" loading="lazy"/><div class="cap">Escalation from OBSERVE to ALERT.</div></div>
-        <div class="gif-card"><img src="static/images/vlalert_demo9.gif" alt="Demo 9" loading="lazy"/><div class="cap">A safety-critical collision sequence.</div></div>
+        <div class="gif-card"><video autoplay muted loop playsinline preload="metadata" poster="static/media/vlalert_demo1_poster.jpg" src="static/media/vlalert_demo1.mp4" width="520" height="440" aria-label="Demo 1"></video><div class="cap">Alert decision on an approaching hazard.</div></div>
+        <div class="gif-card"><video autoplay muted loop playsinline preload="metadata" poster="static/media/vlalert_demo3_poster.jpg" src="static/media/vlalert_demo3.mp4" width="560" height="474" aria-label="Demo 3"></video><div class="cap">Escalation from OBSERVE to ALERT.</div></div>
+        <div class="gif-card"><video autoplay muted loop playsinline preload="metadata" poster="static/media/vlalert_demo9_poster.jpg" src="static/media/vlalert_demo9.mp4" width="520" height="370" aria-label="Demo 9"></video><div class="cap">A safety-critical collision sequence.</div></div>
       </div>
     </div>
   </section>
 
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
-      <div class="bibtex-header"><h2 class="title">BibTeX</h2><button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX"><i class="fas fa-copy"></i> <span class="copy-text">Copy</span></button></div>
+      <div class="bibtex-header"><h2 class="title">BibTeX</h2><button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> <span class="copy-text">Copy</span></button></div>
       <pre id="bibtex-code"><code>@inproceedings{wang2026vlalert,
   title     = {Observe Before You Alert: Adaptive Driver Alerting with Vision–Language Models},
   author    = {Wang, Yuhang and Li, Lingyao and Zhou, Hao},
@@ -232,6 +235,7 @@
 
   <footer class="footer">
     <div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
+      <p class="site-links has-text-centered"><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/publications/">Publications</a></p>
       <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
       You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
     </div></div></div></div>
@@ -243,15 +247,20 @@
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
       }, { threshold: 0.12 });
       document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
+    });
+    // Stat count-up. The real numbers are written in the HTML (no-JS, reduced motion, crawlers); with JS they are
+    // reset to 0 right here, while the page is still parsing, and count up once the stat scrolls into view.
+    (function () {
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US"); }
       function countUp(el) {
         var target = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0),
             suf = el.dataset.suffix || "", dur = 1400, t0 = null;
-        function fmt(v) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString(); }
         function step(t) {
           if (!t0) t0 = t;
           var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = fmt(target * eased) + suf;
+          el.textContent = fmt(target * eased, dec) + suf;
           if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
@@ -259,8 +268,11 @@
       var io2 = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); } });
       }, { threshold: 0.4 });
-      document.querySelectorAll(".stat .num[data-count]").forEach(function (el) { io2.observe(el); });
-    });
+      document.querySelectorAll(".stat .num[data-count]").forEach(function (el) {
+        el.textContent = fmt(0, +(el.dataset.decimals || 0)) + (el.dataset.suffix || "");
+        io2.observe(el);
+      });
+    })();
   </script>
 <script type="module" src="/assets/dark/hero-bg.js"></script>
 </body>

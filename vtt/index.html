@@ -19,10 +19,10 @@
 <meta name="twitter:title" content="VTT: Reading Vehicle Size and Powertrain from Motion">
 <meta name="twitter:description" content="A trajectory + CAN benchmark with held-out car models, pre-registered methods and label ceilings.">
 <meta name="twitter:image" content="https://wangyuhang-cmd.github.io/vtt/static/media/fig_demo01.jpg">
-<meta name="citation_title" content="Reading Vehicle Size and Powertrain from Motion: A Trajectory-CAN Benchmark with Held-Out Car Models, Pre-Registered Methods and Label Ceilings">
+<meta name="citation_title" content="VTT: Reading Vehicle Size and Powertrain Type from Motion Across Unseen Car Models">
 <meta name="citation_author" content="Wang, Yuhang"><meta name="citation_author" content="Guo, Yuechen"><meta name="citation_author" content="Yang, Jingxin"><meta name="citation_author" content="Wei, Chuheng"><meta name="citation_author" content="Chen, Suyang"><meta name="citation_author" content="Alhuraish, Abdulaziz"><meta name="citation_author" content="Wang, Yiyi"><meta name="citation_author" content="Sun, Jingran"><meta name="citation_author" content="Zhou, Hao">
 <meta name="citation_publication_date" content="2026"><meta name="citation_pdf_url" content="https://wangyuhang-cmd.github.io/vtt/static/VTT_IV2027_draft.pdf">
-<link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48">
 <link rel="preload" href="/assets/proj/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/proj/proj.css">
 <script defer src="/assets/proj/proj.js"></script>
@@ -42,7 +42,7 @@
       <ul>
         <li class="pj-site-extra"><a href="/">Home</a></li><li class="pj-site-extra"><a href="/projects/">Projects</a></li>
         <li class="pj-dd"><button class="pj-dd__btn" type="button" aria-expanded="false" aria-haspopup="true">More works <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · arXiv 2026</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · arXiv 2026</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/cantraj/"><b>CANTraj</b><span>Trajectory recovery from CAN signals · under review 2026</span></a></div></li>
+          <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · KDD 2027</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · KDD 2027</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/cantraj/"><b>CANTraj</b><span>Trajectory recovery from CAN signals · under review 2026</span></a></div></li>
         <li><a class="btn btn--sm" href="static/VTT_IV2027_draft.pdf" target="_blank" rel="noopener">Paper · draft PDF</a></li>
       </ul>
     </nav>
@@ -265,8 +265,8 @@
     <div class="sec-head reveal"><span class="sec-num">07 · DATA &amp; ACCESS</span><h2>Get the drives</h2></div>
     <div class="tiers">
       <div class="tier tier--hi reveal"><span class="badge badge--warn">On request</span><h3>VTT · release v1</h3><p>9,062 drive tables at 10 Hz (8.1 GB), ready-to-train 60-s window shards (4.4 GB, 194,949 windows in 41 files), index tables with labels, specifications and both split assignments, balanced evaluation lists, training weights and machine-readable schemas. No video, images, positions, timestamps or driver-monitoring signals.</p><p class="mono" data-hf="HenryYHW/Vehicle_Power_Type_Trajectory_Dataset">as of 2026-11-09 · gated: manual · CC BY 4.0</p><div class="pj-cta"><a class="btn btn--primary btn--sm" href="https://huggingface.co/datasets/HenryYHW/Vehicle_Power_Type_Trajectory_Dataset" target="_blank" rel="noopener">Request access</a></div></div>
-      <div class="tier reveal" style="--i:1"><span class="badge badge--ok">Open · MIT</span><h3>Code &amp; protocol</h3><p>Build pipeline, the official input list, the protocols and splits, the starter kit, every baseline and the method campaign — window recipes, episode MIL, internal folds, oracles — with the results tables (experiments/RESULTS.md) and the paper draft under paper/.</p><div class="pj-cta"><a class="btn btn--sm" href="https://github.com/WangYuHang-cmd/-Vehicle_Power_Type_Trajectory_Dataset" target="_blank" rel="noopener">GitHub</a><a class="btn btn--sm" href="https://github.com/WangYuHang-cmd/-Vehicle_Power_Type_Trajectory_Dataset/blob/main/experiments/RESULTS.md" target="_blank" rel="noopener">Results tables</a></div></div>
-      <div class="tier reveal" style="--i:2"><span class="badge badge--ok">Draft</span><h3>Paper</h3><p>“Reading Vehicle Size and Powertrain from Motion: A Trajectory–CAN Benchmark with Held-Out Car Models, Pre-Registered Methods and Label Ceilings” — in submission to IEEE IV 2027. The draft on this page is the authors' version and may change.</p><div class="pj-cta"><a class="btn btn--sm" href="static/VTT_IV2027_draft.pdf" target="_blank" rel="noopener">Draft PDF</a><a class="btn btn--sm" href="#cite">BibTeX</a></div></div>
+      <div class="tier reveal" style="--i:1"><span class="badge badge--ok">Open · MIT</span><h3>Code &amp; protocol</h3><p>Build pipeline, the official input list, the protocols and splits, the starter kit, every baseline and the method campaign — window recipes, episode MIL, internal folds, oracles — with the results tables (experiments/RESULTS.md) and the submitted manuscript with its supporting tables under paper/.</p><div class="pj-cta"><a class="btn btn--sm" href="https://github.com/WangYuHang-cmd/-Vehicle_Power_Type_Trajectory_Dataset" target="_blank" rel="noopener">GitHub</a><a class="btn btn--sm" href="https://github.com/WangYuHang-cmd/-Vehicle_Power_Type_Trajectory_Dataset/blob/main/experiments/RESULTS.md" target="_blank" rel="noopener">Results tables</a></div></div>
+      <div class="tier reveal" style="--i:2"><span class="badge badge--ok">Draft</span><h3>Paper</h3><p>“VTT: Reading Vehicle Size and Powertrain Type from Motion Across Unseen Car Models” — in submission to IEEE IV 2027. The draft on this page is the authors' version and may change.</p><div class="pj-cta"><a class="btn btn--sm" href="static/VTT_IV2027_draft.pdf" target="_blank" rel="noopener">Draft PDF</a><a class="btn btn--sm" href="#cite">BibTeX</a></div></div>
     </div>
     <blockquote class="quote reveal">“Access is granted for research on vehicle dynamics and driving behaviour. Re-identification of vehicles or drivers and linkage with other datasets are prohibited.”<cite>Hugging Face dataset card · release v1 · fetched 2026-11-09</cite></blockquote>
     <p class="pj-note reveal"><b>Terms.</b> The data tables are released under CC BY 4.0 with manual approval of access requests; the code is MIT. Pseudonyms are random and drawn for this release only; no re-identification and no linkage with other datasets; labels describe vehicle models, not people. Cite the paper when you use VTT.</p>
@@ -277,20 +277,18 @@
 <section class="pj-section pj-section--band" id="cite">
   <div class="pj-wrap">
     <div class="sec-head reveal"><span class="sec-num">08 · CITE</span><h2>Read the draft, cite the benchmark</h2><p class="sec-lede">A placeholder entry for the IEEE IV 2027 submission; it will be replaced by the final reference once the paper is published.</p></div>
-    <div class="bib reveal"><div class="bib__head"><b>BibTeX</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@inproceedings{wang2027vtt,
-  title     = {Reading Vehicle Size and Powertrain from Motion: A Trajectory--CAN Benchmark
-               with Held-Out Car Models, Pre-Registered Methods and Label Ceilings},
+    <div class="bib reveal"><div class="bib__head"><b>BibTeX</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@misc{wang2026vtt,
+  title     = {{VTT}: Reading Vehicle Size and Powertrain Type from Motion Across Unseen Car Models},
   author    = {Wang, Yuhang and Guo, Yuechen and Yang, Jingxin and Wei, Chuheng and Chen, Suyang
                and Alhuraish, Abdulaziz and Wang, Yiyi and Sun, Jingran and Zhou, Hao},
-  booktitle = {IEEE Intelligent Vehicles Symposium (IV)},
-  year      = {2027},
-  note      = {In submission. Dataset: https://huggingface.co/datasets/HenryYHW/Vehicle_Power_Type_Trajectory_Dataset}
+  year      = {2026},
+  note      = {In submission to the IEEE Intelligent Vehicles Symposium (IV) 2027. Dataset: https://huggingface.co/datasets/HenryYHW/Vehicle_Power_Type_Trajectory_Dataset}
 }</pre></div>
     <h3 class="sub-head">Related work from the lab</h3>
     <div class="family reveal">
-      <a class="fam" href="/baton/"><img src="/images/th_baton.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Dataset &amp; benchmark · arXiv 2026</span><h4>BATON</h4><p>Both directions of the control transition on the same synchronized streams: 781 routes, 173 drivers, 108 vehicle models.</p></div></a>
+      <a class="fam" href="/baton/"><img src="/images/th_baton.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Dataset &amp; benchmark · KDD 2027</span><h4>BATON</h4><p>Both directions of the control transition on the same synchronized streams: 781 routes, 173 drivers, 108 vehicle models.</p></div></a>
       <a class="fam" href="/adasto/"><img src="/images/th_adasto.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Dataset · ITSC 2026</span><h4>ADAS-TO</h4><p>The takeover moment at scale: 15,659 clips from 327 drivers.</p></div></a>
-      <a class="fam" href="/drivedna/"><img src="/images/th_drivedna.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Benchmark · arXiv 2026</span><h4>DriveDNA</h4><p>Who is driving, from the same kind of signals: driver re-identification across 4,121 drives and 465 drivers.</p></div></a>
+      <a class="fam" href="/drivedna/"><img src="/images/th_drivedna.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Benchmark · KDD 2027</span><h4>DriveDNA</h4><p>Who is driving, from the same kind of signals: driver re-identification across 4,121 drives and 465 drivers.</p></div></a>
     </div>
   </div>
 </section>

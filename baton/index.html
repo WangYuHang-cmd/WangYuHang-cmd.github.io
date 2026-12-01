@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BATON · A Multimodal Benchmark for Bidirectional Automation Transition Observation in Naturalistic Driving</title>
 <meta name="description" content="BATON: 781 real-world driving-automation routes from 173 drivers across 108 vehicle models (204.9 h), with front video, cabin video, CAN, radar and route context synchronized around every handover and takeover; a benchmark that separates takeover detection from anticipation.">
-<meta name="keywords" content="driving automation, handover, takeover, control transition, human-automation interaction, openpilot, multimodal benchmark, naturalistic driving, driver monitoring">
+<meta name="keywords" content="driving automation, handover, takeover, control transition, human-automation interaction, openpilot, multimodal benchmark, naturalistic driving, driver monitoring, KDD 2027">
 <meta name="author" content="Yuhang Wang, Yiyao Xu, Chaoyun Yang, Lingyao Li, Jingran Sun, Hao Zhou">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://wangyuhang-cmd.github.io/baton/">
@@ -21,12 +21,12 @@
 <meta name="twitter:image" content="https://wangyuhang-cmd.github.io/baton/static/media/fig_overview_signals.jpg">
 <meta name="citation_title" content="BATON: A Multimodal Benchmark for Bidirectional Automation Transition Observation in Naturalistic Driving">
 <meta name="citation_author" content="Wang, Yuhang"><meta name="citation_author" content="Xu, Yiyao"><meta name="citation_author" content="Yang, Chaoyun"><meta name="citation_author" content="Li, Lingyao"><meta name="citation_author" content="Sun, Jingran"><meta name="citation_author" content="Zhou, Hao">
-<meta name="citation_publication_date" content="2026"><meta name="citation_arxiv_id" content="2604.07263">
-<link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+<meta name="citation_publication_date" content="2027"><meta name="citation_conference_title" content="ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)"><meta name="citation_arxiv_id" content="2604.07263">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48">
 <link rel="preload" href="/assets/proj/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/proj/proj.css">
 <script defer src="/assets/proj/proj.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"BATON","description":"781 real-world driving-automation routes from 173 drivers across 108 vehicle models (204.9 hours) with synchronized front video, in-cabin video, decoded CAN, radar lead-vehicle interaction and route context around each control transition; frozen benchmark subset of 565 routes, 162.1 h and 3,593 events.","url":"https://wangyuhang-cmd.github.io/baton/","sameAs":["https://arxiv.org/abs/2604.07263","https://huggingface.co/datasets/HenryYHW/BATON","https://github.com/OpenLKA/BATON"],"license":"https://creativecommons.org/licenses/by-nc/4.0/","creator":{"@type":"Organization","name":"University of South Florida · MOTIF-Lab"},"distribution":[{"@type":"DataDownload","contentUrl":"https://huggingface.co/datasets/HenryYHW/BATON"},{"@type":"DataDownload","contentUrl":"https://huggingface.co/datasets/HenryYHW/BATON-Sample"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"BATON","description":"781 real-world driving-automation routes from 173 drivers across 108 vehicle models (204.9 hours) with synchronized front video, in-cabin video, decoded CAN, radar lead-vehicle interaction and route context around each control transition; frozen benchmark subset of 565 routes, 162.1 h and 3,593 events.","url":"https://wangyuhang-cmd.github.io/baton/","sameAs":["https://arxiv.org/abs/2604.07263","https://huggingface.co/datasets/HenryYHW/BATON","https://github.com/OpenLKA/BATON"],"license":"https://creativecommons.org/licenses/by-nc/4.0/","creator":{"@type":"Organization","name":"University of South Florida · MOTIF-Lab"},"distribution":[{"@type":"DataDownload","contentUrl":"https://huggingface.co/datasets/HenryYHW/BATON"},{"@type":"DataDownload","contentUrl":"https://huggingface.co/datasets/MOTIF-Lab/BATON-Sample"}]}</script>
 </head>
 <body data-proj="baton" data-manifest="static/data/manifest.json" data-sources="key:sources">
 <a class="pj-skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
       <ul>
         <li class="pj-site-extra"><a href="/">Home</a></li><li class="pj-site-extra"><a href="/projects/">Projects</a></li>
         <li class="pj-dd"><button class="pj-dd__btn" type="button" aria-expanded="false" aria-haspopup="true">More works <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · arXiv 2026</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027</span></a><a href="/cantraj/"><b>CANTraj</b><span>Trajectory recovery from CAN signals · under review 2026</span></a></div></li>
+          <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · KDD 2027</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027 (submitted)</span></a><a href="/cantraj/"><b>CANTraj</b><span>Trajectory recovery from CAN signals · under review 2026</span></a></div></li>
         <li><a class="btn btn--sm" href="https://arxiv.org/abs/2604.07263" target="_blank" rel="noopener"><span class="arxiv-mark">arXiv</span> 2604.07263</a></li>
       </ul>
     </nav>
@@ -57,11 +57,11 @@
   <div class="pj-wrap">
     <div class="pj-hero__grid">
       <div class="pj-hero__text">
-        <p class="pj-eyebrow">Dataset &amp; benchmark · human–automation transitions · arXiv 2026</p>
+        <p class="pj-eyebrow">Dataset &amp; benchmark · human–automation transitions · KDD 2027</p>
         <h1 class="pj-h1"><span class="pj-wordmark">BATON</span><span class="pj-title">A Multimodal Benchmark for Bidirectional Automation Transition Observation in Naturalistic Driving</span></h1>
         <p class="pj-thesis">Control transitions observed in <b>both directions</b> on the same synchronized streams — and takeover scored twice: <b>onset detection (T3-D)</b>, where the driver's inputs are visible, and <b>pre-override anticipation (T3-A)</b>, where they are withheld.</p>
         <p class="pj-lede">781 real-world driving-automation routes from 173 drivers across 108 vehicle models, 204.9 hours. Front video, in-cabin video, decoded CAN, radar lead interaction and route context form one record around every handover and takeover. The frozen benchmark subset holds 565 routes, 162.1 h and 3,593 events.</p>
-        <div class="pj-pills"><span class="pj-pill pj-pill--accent">arXiv 2604.07263 · v2 · 2026</span><span class="pj-pill">1,800 ↑ handovers · 1,793 ↓ takeovers</span><span class="pj-pill">CC BY-NC 4.0 · sample auto-approved</span></div>
+        <div class="pj-pills"><span class="pj-pill pj-pill--accent">KDD 2027 · accepted · arXiv 2604.07263 · v2</span><span class="pj-pill">1,800 ↑ handovers · 1,793 ↓ takeovers</span><span class="pj-pill">CC BY-NC 4.0 · sample on request</span></div>
         <div class="pj-cta">
           <a class="btn btn--primary" href="#signature">Watch a transition</a>
           <a class="btn" href="https://arxiv.org/abs/2604.07263" target="_blank" rel="noopener"><span class="arxiv-mark">arXiv</span> Paper</a>
@@ -96,12 +96,12 @@
     <div class="pj-overview">
       <div class="pj-abstract reveal" data-claim="arxiv-abs"><p>Existing Level-2 driving-automation (DA) systems on production vehicles still rely on human drivers to decide when to engage automation, and ask for drivers' continuous attention and readiness to intervene in case of emergency. This human–machine-interface (HMI) design demands good situational judgment and imposes high cognitive loads, producing a steep learning curve for new drivers, poor DA user experience, and possibly increased safety risks. Improving DA HMIs hinges on accurately predicting when drivers hand control to automation and when they take it back, but no existing resource jointly captures both directions of driver–automation transitions with synchronized road, cabin, vehicle-control, and route observations at this scale. To fill this gap, we introduce BATON, a large-scale multimodal dataset of <data class="n" value="781" data-src="arxiv-abs">781</data> real-world DA routes from <data class="n" value="173" data-src="arxiv-abs">173</data> unique drivers across <data class="n" value="108" data-src="arxiv-abs">108</data> vehicle models, spanning <data class="n" value="204.9" data-src="arxiv-abs">204.9</data> hours of driving. BATON synchronizes front-view video, in-cabin video, decoded CAN (Controller Area Network) signals, radar-based lead-vehicle interaction, and GPS-derived route context into one record around each control transition.</p><p>The benchmark separates transition detection from anticipation: alongside handover prediction and an auxiliary action-recognition task, takeover is evaluated under two official protocols, onset detection (T3-D), where driver inputs are observable, and pre-override anticipation (T3-A), where every driver-override channel is withheld and windows end before the override begins. We evaluate baselines spanning gradient-boosted trees, sequence models, cross-modal and hierarchical Transformers, and a frozen V-JEPA2 video encoder; zero-shot vision–language models are also benchmarked, all under a leakage-audited protocol. Results show that i) multimodal context helps most on handover, where video world-model features raise AUPRC by 42% over the strongest tabular baseline; ii) takeover onset detection is driven largely by observable driver-input cues; and iii) under the anticipation protocol all baselines score close to the base rate, indicating that the remaining signals carry little anticipatory information, establishing BATON as a rigorous benchmark for multimodal driver–automation transition modeling.</p></div>
       <aside class="pj-glance reveal" style="--i:1"><dl>
-        <div><dt>Venue</dt><dd>arXiv 2604.07263 · v2 · 27 Jul 2026</dd></div>
-        <div><dt>Links</dt><dd><a href="https://arxiv.org/abs/2604.07263" target="_blank" rel="noopener">arXiv</a><a href="https://huggingface.co/datasets/HenryYHW/BATON" target="_blank" rel="noopener">Dataset</a><a href="https://huggingface.co/datasets/HenryYHW/BATON-Sample" target="_blank" rel="noopener">Sample</a><a href="https://github.com/OpenLKA/BATON" target="_blank" rel="noopener">Code</a><a href="#cite">BibTeX</a></dd></div>
+        <div><dt>Venue</dt><dd>KDD 2027 · accepted · arXiv 2604.07263 · v2 · 27 Jul 2026</dd></div>
+        <div><dt>Links</dt><dd><a href="https://arxiv.org/abs/2604.07263" target="_blank" rel="noopener">arXiv</a><a href="https://huggingface.co/datasets/HenryYHW/BATON" target="_blank" rel="noopener">Dataset</a><a href="https://huggingface.co/datasets/MOTIF-Lab/BATON-Sample" target="_blank" rel="noopener">Sample</a><a href="https://github.com/OpenLKA/BATON" target="_blank" rel="noopener">Code</a><a href="#cite">BibTeX</a></dd></div>
         <div><dt>Modalities</dt><dd class="mono">road + cabin video 20 fps · CAN / IMU 100 Hz · radar · driver monitor · planner 20 Hz · GPS 10–20 Hz</dd></div>
         <div><dt>Tasks</dt><dd>T1 action recognition (7 classes) · T2 handover prediction · T3-D takeover onset detection · T3-A pre-override anticipation</dd></div>
-        <div><dt>License</dt><dd>CC BY-NC 4.0 · <span data-hf="HenryYHW/BATON">gated, manual approval</span> · <span data-hf="HenryYHW/BATON-Sample">sample gated, auto approval</span></dd></div>
-        <div><dt>Privacy</dt><dd>Pseudonymous drivers. In-cabin video on this page comes from a single route — the lab's own consented driver on the public sample route; the four case studies show the front camera only.</dd></div>
+        <div><dt>License</dt><dd>CC BY-NC 4.0 · <span data-hf="HenryYHW/BATON">gated, manual approval</span> · <span data-hf="MOTIF-Lab/BATON-Sample">sample gated, manual approval</span></dd></div>
+        <div><dt>Privacy</dt><dd>Pseudonymous drivers. In-cabin video on this page comes from a single route — the lab's own consented driver on a BATON-Sample route; the four case studies show the front camera only.</dd></div>
       </dl></aside>
     </div>
   </div>
@@ -110,8 +110,8 @@
 <!-- ================= signature ================= -->
 <section class="pj-section pj-section--band" id="signature">
   <div class="pj-wrap">
-    <div class="sec-head reveal"><span class="sec-num">02 · TRANSITIONS</span><h2>One route, both directions</h2><p class="sec-lede">A public sample route: the driver engages the assistance system (↑ handover), drives with it, then takes control back (↓ takeover). Front camera and 10 Hz signals on one clock; the shaded stretch is the assistance system engaged; the two events are the benchmark's official ones.</p></div>
-    <div data-widget="scrubber" data-sync="bt" data-src="key:signals_route" data-hud='[{"col":"v_ego_mps","fmt":"mph"},{"col":"cc_enabled","fmt":"bool","label":"assist"},{"col":"is_distracted","fmt":"bool","label":"DMS","alert":true}]' data-ribbon="<b>Source:</b> BATON-Sample (public, auto-approved) — one Honda Civic route driven by the lab's own consented driver, cabin and front camera side by side. Events from the benchmark tables (or_v1 definition)." data-label="Transition explorer">
+    <div class="sec-head reveal"><span class="sec-num">02 · TRANSITIONS</span><h2>One route, both directions</h2><p class="sec-lede">A BATON-Sample route: the driver engages the assistance system (↑ handover), drives with it, then takes control back (↓ takeover). Front camera and 10 Hz signals on one clock; the shaded stretch is the assistance system engaged; the two events are the benchmark's official ones.</p></div>
+    <div data-widget="scrubber" data-sync="bt" data-src="key:signals_route" data-hud='[{"col":"v_ego_mps","fmt":"mph"},{"col":"cc_enabled","fmt":"bool","label":"assist"},{"col":"is_distracted","fmt":"bool","label":"DMS","alert":true}]' data-ribbon="<b>Source:</b> BATON-Sample (gated; access is granted on request, manual approval) — one Honda Civic route driven by the lab's own consented driver, cabin and front camera side by side. Events from the benchmark tables (or_v1 definition)." data-label="Transition explorer">
       <div class="pj-sc__media" style="--ar:956/300"><span class="rec">● REC</span><video muted playsinline loop preload="none" poster="static/media/route_window.jpg" src="static/media/route_window.mp4" width="956" height="300"></video></div>
       <div class="pj-sc__strips">
         <canvas class="pj-strip" data-col="v_ego_mps" data-label="speed" data-unit="mph" data-fmt="mph" data-color="accent" data-layers="shade:*"></canvas>
@@ -208,8 +208,8 @@
   <div class="pj-wrap">
     <div class="sec-head reveal"><span class="sec-num">06 · DATA &amp; ACCESS</span><h2>Get the routes</h2></div>
     <div class="tiers">
-      <div class="tier reveal"><span class="badge badge--ok">Auto-approved</span><h3>BATON-Sample</h3><p>Two drivers, 45 routes, all nine modalities — including the in-cabin video, under the same license. The clip on this page is one of these routes (front camera only).</p><p class="mono" data-hf="HenryYHW/BATON-Sample">as of 2026-10-02 · gated: auto · CC BY-NC 4.0</p><div class="pj-cta"><a class="btn btn--sm" href="https://huggingface.co/datasets/HenryYHW/BATON-Sample" target="_blank" rel="noopener">Open the sample</a></div></div>
-      <div class="tier tier--hi reveal" style="--i:1"><span class="badge badge--warn">On request</span><h3>BATON · frozen benchmark</h3><p>565 routes · 162.1 h · 150 drivers · 3,593 events; benchmark protocol, splits and leak-safe field list included.</p><p class="mono" data-hf="HenryYHW/BATON">as of 2026-10-02 · gated: manual · CC BY-NC 4.0</p><div class="pj-cta"><a class="btn btn--primary btn--sm" href="https://huggingface.co/datasets/HenryYHW/BATON" target="_blank" rel="noopener">Request access</a><a class="btn btn--sm" href="https://huggingface.co/datasets/HenryYHW/BATON-Sample/blob/main/benchmark/benchmark_protocol.md" target="_blank" rel="noopener">Protocol</a></div></div>
+      <div class="tier reveal"><span class="badge badge--warn">On request</span><h3>BATON-Sample</h3><p>Two drivers, 45 routes, all nine modalities — including the in-cabin video, under the same license. Access is granted on request (manual approval). The clip on this page is one of these routes (front camera only).</p><p class="mono" data-hf="MOTIF-Lab/BATON-Sample">as of 2026-12-01 · gated: manual · CC BY-NC 4.0</p><div class="pj-cta"><a class="btn btn--sm" href="https://huggingface.co/datasets/MOTIF-Lab/BATON-Sample" target="_blank" rel="noopener">Request access</a></div></div>
+      <div class="tier tier--hi reveal" style="--i:1"><span class="badge badge--warn">On request</span><h3>BATON · frozen benchmark</h3><p>565 routes · 162.1 h · 150 drivers · 3,593 events; benchmark protocol, splits and leak-safe field list included.</p><p class="mono" data-hf="HenryYHW/BATON">as of 2026-12-01 · gated: manual · CC BY-NC 4.0</p><div class="pj-cta"><a class="btn btn--primary btn--sm" href="https://huggingface.co/datasets/HenryYHW/BATON" target="_blank" rel="noopener">Request access</a><a class="btn btn--sm" href="https://huggingface.co/datasets/MOTIF-Lab/BATON-Sample" target="_blank" rel="noopener">Sample card</a></div></div>
       <div class="tier reveal" style="--i:2"><span class="badge badge--ok">Open</span><h3>Code</h3><p>Baselines, the leakage-avoidance protocol and the event definitions on GitHub.</p><div class="pj-cta"><a class="btn btn--sm" href="https://github.com/OpenLKA/BATON" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
     <blockquote class="quote reveal">“This dataset is released for academic research use only under CC BY-NC 4.0.”<cite>Hugging Face dataset card · fetched 2026-10-02</cite></blockquote>
@@ -221,12 +221,13 @@
 <section class="pj-section" id="cite">
   <div class="pj-wrap">
     <div class="sec-head reveal"><span class="sec-num">07 · CITE</span><h2>Read the paper, cite the benchmark</h2></div>
-    <div class="bib reveal"><div class="bib__head"><b>BibTeX</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@article{wang2026baton,
-  title   = {BATON: A Multimodal Benchmark for Bidirectional Automation Transition Observation in Naturalistic Driving},
-  author  = {Wang, Yuhang and Xu, Yiyao and Yang, Chaoyun and Li, Lingyao and Sun, Jingran and Zhou, Hao},
-  journal = {arXiv preprint arXiv:2604.07263},
-  year    = {2026},
-  note    = {arXiv:2604.07263v2}
+    <div class="bib reveal"><div class="bib__head"><b>BibTeX</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@inproceedings{wang2027baton,
+  title         = {BATON: A Multimodal Benchmark for Bidirectional Automation Transition Observation in Naturalistic Driving},
+  author        = {Wang, Yuhang and Xu, Yiyao and Yang, Chaoyun and Li, Lingyao and Sun, Jingran and Zhou, Hao},
+  booktitle     = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '27)},
+  year          = {2027},
+  eprint        = {2604.07263},
+  archivePrefix = {arXiv}
 }</pre></div>
     <h3 class="sub-head">Related work from the lab</h3>
     <div class="family reveal">

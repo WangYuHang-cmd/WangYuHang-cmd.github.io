@@ -15,7 +15,8 @@ import argparse, html, json, os, re, sys, urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PAGES = ["tridrive", "adasto", "drivedna", "drivemotion", "baton", "vtt", "cantraj"]
 VENUE_RX = re.compile(r"\b(KDD|WACV|ICLR|NeurIPS|CVPR|anonymous authors?|anonymi[sz]ed for review|double-blind|under submission|submitted to)\b", re.I)
-ACCEPTED_VENUES = ["WACV 2027", "Winter Conference on Applications of Computer Vision (WACV)"]  # public acceptances (DriveMotion · WACV 2027): the venue word passes only inside these exact forms
+ACCEPTED_VENUES = ["WACV 2027", "Winter Conference on Applications of Computer Vision (WACV)",  # public acceptances (DriveMotion · WACV 2027; BATON, DriveDNA · KDD 2027):
+                   "KDD 2027", "KDD '27"]  # the venue word passes only inside these exact forms ("KDD '27" is the BibTeX booktitle form)
 ACCEPTED_RX = re.compile("|".join((r"\b" if v[0].isalnum() else "") + re.escape(v) + (r"\b" if v[-1].isalnum() else "") for v in ACCEPTED_VENUES), re.I)
 SUPERLATIVE_RX = re.compile(r"\b(the first|the only|state[- ]of[- ]the[- ]art|SOTA|the largest|the best|unprecedented|novel)\b", re.I)
 MOTION_RX = re.compile(r"\b\d+(?:\.\d+)?m?s\b(?=[^<]*[;\"])|cubic-bezier\(")

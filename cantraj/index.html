@@ -22,7 +22,7 @@
 <meta name="citation_title" content="CANTraj: Recovering Vehicle Trajectories from CAN Signals in Naturalistic Driving">
 <meta name="citation_author" content="Wang, Yuhang"><meta name="citation_author" content="Yang, Jingxin"><meta name="citation_author" content="Wei, Chuheng"><meta name="citation_author" content="Chen, Suyang"><meta name="citation_author" content="Chi, Haozhuang"><meta name="citation_author" content="Zhou, Hao">
 <meta name="citation_publication_date" content="2026">
-<link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48">
 <link rel="preload" href="/assets/proj/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/proj/proj.css">
 <link rel="stylesheet" href="static/cantraj.css">
@@ -48,7 +48,7 @@
       <ul>
         <li class="pj-site-extra"><a href="/">Home</a></li><li class="pj-site-extra"><a href="/projects/">Projects</a></li>
         <li class="pj-dd"><button class="pj-dd__btn" type="button" aria-expanded="false" aria-haspopup="true">More works <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · arXiv 2026</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · arXiv 2026</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027</span></a></div></li>
+          <div class="pj-dd__menu"><a href="/openlka/"><b>OpenLKA</b><span>Lane keeping on real roads · ITSC 2025</span></a><a href="/adasto/"><b>ADAS-TO</b><span>Human–ADAS takeover transitions · ITSC 2026</span></a><a href="/tridrive/"><b>TriDrive</b><span>Joint driver–vehicle–road modeling · arXiv 2026</span></a><a href="/drivedna/"><b>DriveDNA</b><span>Driver re-identification benchmark · KDD 2027</span></a><a href="/drivemotion/"><b>DriveMotion</b><span>Driver body-motion forecasting · WACV 2027</span></a><a href="/baton/"><b>BATON</b><span>Bidirectional control transitions · KDD 2027</span></a><a href="/vlalert/"><b>VLAlert</b><span>Observe before you alert · CoRL 2026</span></a><a href="/vtt/"><b>VTT</b><span>Vehicle size and powertrain from motion · IV 2027 (submitted)</span></a></div></li>
         <li><a class="btn btn--sm" href="https://github.com/WangYuHang-cmd/GPS--CAN" target="_blank" rel="noopener">Code</a></li>
       </ul>
     </nav>
@@ -249,7 +249,7 @@
       <div class="tabs__panel" id="ex-ex1" role="tabpanel" aria-labelledby="t-ex1" hidden>
         <div class="grid-21">
           <div data-widget="scrubber" data-sync="ct-ex1" data-src="key:signals_ex1" data-label="Window 1 · suburb, 5.1 km · forward-camera clip with CAN speed, steering angle and the two methods' errors on one clock">
-            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" src="static/media/ex1.mp4" width="640" height="402"></video></div>
+            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" poster="static/media/ex1.jpg" src="static/media/ex1.mp4" width="640" height="402"></video></div>
             <div class="pj-sc__strips">
               <canvas class="pj-strip" data-col="v_ego_mps" data-label="speed" data-unit="m/s" data-min="0" data-color="accent"></canvas>
               <canvas class="pj-strip" data-col="steer_deg" data-label="steering angle" data-unit="deg" data-sym data-color="violet"></canvas>
@@ -270,7 +270,7 @@
       <div class="tabs__panel" id="ex-ex2" role="tabpanel" aria-labelledby="t-ex2" hidden>
         <div class="grid-21">
           <div data-widget="scrubber" data-sync="ct-ex2" data-src="key:signals_ex2" data-label="Window 2 · rural, 9.3 km · forward-camera clip with CAN speed, steering angle and the two methods' errors on one clock">
-            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" src="static/media/ex2.mp4" width="640" height="402"></video></div>
+            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" poster="static/media/ex2.jpg" src="static/media/ex2.mp4" width="640" height="402"></video></div>
             <div class="pj-sc__strips">
               <canvas class="pj-strip" data-col="v_ego_mps" data-label="speed" data-unit="m/s" data-min="0" data-color="accent"></canvas>
               <canvas class="pj-strip" data-col="steer_deg" data-label="steering angle" data-unit="deg" data-sym data-color="violet"></canvas>
@@ -291,7 +291,7 @@
       <div class="tabs__panel" id="ex-ex3" role="tabpanel" aria-labelledby="t-ex3" hidden>
         <div class="grid-21">
           <div data-widget="scrubber" data-sync="ct-ex3" data-src="key:signals_ex3" data-label="Window 3 · suburb, 4.1 km · forward-camera clip with CAN speed, steering angle and the two methods' errors on one clock">
-            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" src="static/media/ex3.mp4" width="640" height="402"></video></div>
+            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" poster="static/media/ex3.jpg" src="static/media/ex3.mp4" width="640" height="402"></video></div>
             <div class="pj-sc__strips">
               <canvas class="pj-strip" data-col="v_ego_mps" data-label="speed" data-unit="m/s" data-min="0" data-color="accent"></canvas>
               <canvas class="pj-strip" data-col="steer_deg" data-label="steering angle" data-unit="deg" data-sym data-color="violet"></canvas>
@@ -333,7 +333,7 @@
       <div class="tabs__panel" id="ex-ex5" role="tabpanel" aria-labelledby="t-ex5" hidden>
         <div class="grid-21">
           <div data-widget="scrubber" data-sync="ct-ex5" data-src="key:signals_ex5" data-label="Window 5 · rural, 4.3 km · forward-camera clip with CAN speed, steering angle and the two methods' errors on one clock">
-            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" src="static/media/ex5.mp4" width="640" height="402"></video></div>
+            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" poster="static/media/ex5.jpg" src="static/media/ex5.mp4" width="640" height="402"></video></div>
             <div class="pj-sc__strips">
               <canvas class="pj-strip" data-col="v_ego_mps" data-label="speed" data-unit="m/s" data-min="0" data-color="accent"></canvas>
               <canvas class="pj-strip" data-col="steer_deg" data-label="steering angle" data-unit="deg" data-sym data-color="violet"></canvas>
@@ -354,7 +354,7 @@
       <div class="tabs__panel" id="ex-ex6" role="tabpanel" aria-labelledby="t-ex6" hidden>
         <div class="grid-21">
           <div data-widget="scrubber" data-sync="ct-ex6" data-src="key:signals_ex6" data-label="Window 6 · urban, 4.8 km · forward-camera clip with CAN speed, steering angle and the two methods' errors on one clock">
-            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" src="static/media/ex6.mp4" width="640" height="402"></video></div>
+            <div class="pj-sc__media" style="--ar:640/402"><span class="rec">● REC</span><video muted playsinline loop preload="none" poster="static/media/ex6.jpg" src="static/media/ex6.mp4" width="640" height="402"></video></div>
             <div class="pj-sc__strips">
               <canvas class="pj-strip" data-col="v_ego_mps" data-label="speed" data-unit="m/s" data-min="0" data-color="accent"></canvas>
               <canvas class="pj-strip" data-col="steer_deg" data-label="steering angle" data-unit="deg" data-sym data-color="violet"></canvas>
@@ -627,17 +627,19 @@
   note   = {Paper under review. Dataset CANTraj and benchmark CANTraj-Bench:
             https://huggingface.co/datasets/HenryYHW/CANTraj; code: https://github.com/WangYuHang-cmd/GPS--CAN}
 }</pre></div>
-    <p class="pj-lede reveal" style="max-width:none">When you use the data, also cite the DriveDNA paper (arXiv:2607.23822), whose research license governs the release:</p>
-    <div class="bib reveal" style="margin-top:12px"><div class="bib__head"><b>BibTeX · license paper</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@article{wang2026drivedna,
-  title   = {DriveDNA: A Large-Scale Multimodal Naturalistic Driving Dataset and Benchmark for Driving Style Identification},
-  author  = {Wang, Yuhang and Li, Lingyao and Zhou, Hao},
-  journal = {arXiv preprint arXiv:2607.23822},
-  year    = {2026}
+    <p class="pj-lede reveal" style="max-width:none">When you use the data, also cite the DriveDNA paper (KDD 2027; arXiv:2607.23822), whose research license governs the release:</p>
+    <div class="bib reveal" style="margin-top:12px"><div class="bib__head"><b>BibTeX · license paper</b><button class="btn btn--sm" type="button"><span>Copy</span></button></div><pre>@inproceedings{wang2027drivedna,
+  title         = {DriveDNA: A Large-Scale Multimodal Naturalistic Driving Dataset and Benchmark for Driving Style Identification},
+  author        = {Wang, Yuhang and Li, Lingyao and Zhou, Hao},
+  booktitle     = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '27)},
+  year          = {2027},
+  eprint        = {2607.23822},
+  archivePrefix = {arXiv}
 }</pre></div>
     <h3 class="sub-head">Related work from the lab</h3>
     <div class="family reveal">
-      <a class="fam" href="/drivedna/"><img src="/images/th_drivedna.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Benchmark · arXiv 2026</span><h4>DriveDNA</h4><p>Who is driving, from the same kind of signals: driver re-identification without the shortcuts.</p></div></a>
-      <a class="fam" href="/baton/"><img src="/images/th_baton.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Benchmark · arXiv 2026</span><h4>BATON</h4><p>Control transitions in both directions on the same synchronised streams.</p></div></a>
+      <a class="fam" href="/drivedna/"><img src="/images/th_drivedna.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Benchmark · KDD 2027</span><h4>DriveDNA</h4><p>Who is driving, from the same kind of signals: driver re-identification without the shortcuts.</p></div></a>
+      <a class="fam" href="/baton/"><img src="/images/th_baton.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Benchmark · KDD 2027</span><h4>BATON</h4><p>Control transitions in both directions on the same synchronised streams.</p></div></a>
       <a class="fam" href="/adasto/"><img src="/images/th_adasto.jpg" alt="" width="620" height="388" loading="lazy"><div><span class="fam__v">Dataset · ITSC 2026</span><h4>ADAS-TO</h4><p>The takeover moment at scale, in video and logs.</p></div></a>
     </div>
   </div>

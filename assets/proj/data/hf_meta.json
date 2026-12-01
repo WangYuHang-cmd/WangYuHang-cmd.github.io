@@ -1,35 +1,35 @@
 {
  "schema": "hf_meta/1",
- "fetched": "2026-11-09",
+ "fetched": "2026-12-01",
  "repos": {
-  "HenryYHW/ADAS-TO": {
+  "MOTIF-Lab/ADAS-TO": {
    "type": "dataset",
    "gated": "manual",
    "license": "cc-by-nc-4.0",
    "license_name": "CC BY-NC 4.0",
-   "lastModified": "2026-08-02T06:44:15.000Z",
-   "sha": "7696e8364ed81428a843dd21afb9cf2130ae9d0b",
-   "downloads": 4872,
+   "lastModified": "2026-11-26T16:51:24.000Z",
+   "sha": "b939bc25940d3f47529c990e0caf7d0186daf3e3",
+   "downloads": 177401,
    "private": false
   },
-  "HenryYHW/ADAS-TO-Sample": {
+  "MOTIF-Lab/ADAS-TO-Sample": {
    "type": "dataset",
    "gated": "manual",
    "license": "cc-by-nc-4.0",
    "license_name": "CC BY-NC 4.0",
    "lastModified": "2026-09-19T23:57:30.000Z",
    "sha": "cdcbbf4bd9f3cf9bd4038464450dee0f2247b7aa",
-   "downloads": 469,
+   "downloads": 16618,
    "private": false
   },
-  "HenryYHW/ADAS-TO-Critical": {
+  "MOTIF-Lab/ADAS-TO-Critical": {
    "type": "dataset",
    "gated": "manual",
    "license": "cc-by-nc-4.0",
    "license_name": "CC BY-NC 4.0",
    "lastModified": "2026-08-02T07:01:25.000Z",
    "sha": "b8f9971a5ae3b38141e01ccc5ab64dcdeaa0a40d",
-   "downloads": 95,
+   "downloads": 153,
    "private": false
   },
   "HenryYHW/ADAS-TO_longitudinal": {
@@ -39,7 +39,7 @@
    "license_name": "MIT",
    "lastModified": "2026-09-10T00:51:53.000Z",
    "sha": "29f4a33a9a9751670e8439115f283a527dcb1944",
-   "downloads": 21,
+   "downloads": 87,
    "private": false
   },
   "HenryYHW/BATON": {
@@ -49,17 +49,17 @@
    "license_name": "CC BY-NC 4.0",
    "lastModified": "2026-10-09T13:40:16.000Z",
    "sha": "983ebdc446a56051180d867b24b8aac1a4bfd0c8",
-   "downloads": 165,
+   "downloads": 3312,
    "private": false
   },
-  "HenryYHW/BATON-Sample": {
+  "MOTIF-Lab/BATON-Sample": {
    "type": "dataset",
-   "gated": "auto",
+   "gated": "manual",
    "license": "cc-by-nc-4.0",
    "license_name": "CC BY-NC 4.0",
    "lastModified": "2026-07-31T00:36:36.000Z",
    "sha": "0bc180af1910fc7c53b78388bf10fffbbddec657",
-   "downloads": 276,
+   "downloads": 564,
    "private": false
   },
   "HenryYHW/DriveDNA": {
@@ -69,17 +69,17 @@
    "license_name": "drivedna-research-license",
    "lastModified": "2026-10-07T03:56:42.000Z",
    "sha": "e0fb2aad2c36675e2e01458871a1f69099b6c5ed",
-   "downloads": 435,
+   "downloads": 1708,
    "private": false
   },
-  "HenryYHW/DriveDNA-Sample": {
+  "MOTIF-Lab/DriveDNA-Sample": {
    "type": "dataset",
-   "gated": "auto",
+   "gated": "manual",
    "license": "other",
    "license_name": "drivedna-research-license",
    "lastModified": "2026-10-07T04:02:15.000Z",
    "sha": "30e4cab5506a62c69fbf71a993f4ea3ae12bb887",
-   "downloads": 249,
+   "downloads": 688,
    "private": false
   },
   "HenryYHW/DriveMotion": {
@@ -89,7 +89,7 @@
    "license_name": "CC BY 4.0",
    "lastModified": "2026-10-22T04:05:27.000Z",
    "sha": "e62ffc8756b2fe1c2200683bec2ae221538ff4ed",
-   "downloads": 310,
+   "downloads": 636,
    "private": false
   },
   "HenryYHW/VLAlert": {
@@ -99,7 +99,7 @@
    "license_name": "CC BY 4.0",
    "lastModified": "2026-10-13T06:27:03.000Z",
    "sha": "18769b13fc23c8c1045559567bd8ef2668de6a7a",
-   "downloads": 100,
+   "downloads": 3347,
    "private": false
   },
   "HenryYHW/Vehicle_Power_Type_Trajectory_Dataset": {
@@ -107,9 +107,9 @@
    "gated": "manual",
    "license": "cc-by-4.0",
    "license_name": "CC BY 4.0",
-   "lastModified": "2026-11-07T21:52:44.000Z",
-   "sha": "73bb340857566b538e7d0d45ab092b940b9f4e0c",
-   "downloads": 808,
+   "lastModified": "2026-11-19T23:06:03.000Z",
+   "sha": "9c0733142f94fb4eba9fd1dd494101e8b96d7d12",
+   "downloads": 17260,
    "private": false
   },
   "HenryYHW/CANTraj": {
@@ -117,9 +117,9 @@
    "gated": "manual",
    "license": "other",
    "license_name": "drivedna-research-license",
-   "lastModified": "2026-11-09T14:36:33.000Z",
-   "sha": "9141ca1eac9da105f0edfe4b533b9919b93bc8e1",
-   "downloads": 2907,
+   "lastModified": "2026-11-16T04:08:51.000Z",
+   "sha": "4d1f3defd1e665df7f2a24a00d46b67adde44bf9",
+   "downloads": 6737,
    "private": false
   },
   "HenryYHW/TriDrive": {
