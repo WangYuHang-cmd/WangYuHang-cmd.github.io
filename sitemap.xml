@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign paths = "/,/projects/,/publications/,/awards/,/blogs/,/teams/,/hobbies/,/file/awards-zh/,/blogs/VideoUnderstanding/,/blogs/CodeGeneration/,/openlka/,/adasto/,/baton/,/drivedna/,/drivemotion/,/vlalert/,/tridrive/,/cantraj/,/vtt/" | split: "," %}
+{%- for p in paths %}
+  <url><loc>{{ site.url }}{{ p }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+</urlset>

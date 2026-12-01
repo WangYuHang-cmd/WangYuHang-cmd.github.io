@@ -7,7 +7,7 @@ title: VideoUnderstanding
 ### SlowFocus: Enhancing Fine-grained Temporal Understanding in Video LLM
 
 
-![alt text](image-1.png)
+![alt text](/blogs/image-1.png)
 
 
 #### A Trainning and inference strageties
