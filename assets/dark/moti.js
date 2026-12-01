@@ -9,7 +9,9 @@ let buildRig = null, K = null, ACCENTS = null; // moti-rig.js is imported in boo
 
 const LINES = [ // ≤ 70 chars, each with a real link (plan §2d)
   ["Hi, I'm Moti — Yuhang's co-pilot. Ask me about his datasets.", '#about', 'About Yuhang'],
-  ['New: VLAlert accepted at CoRL 2026, plus a $1,000 Travel Award!', '/vlalert/', 'VLAlert'],
+  ['New: BATON and DriveDNA accepted at KDD 2027!', '/baton/', 'BATON'],
+  ['ADAS-TO now ships 15,083 human review labels on Hugging Face.', '/adasto/', 'ADAS-TO'],
+  ['VLAlert: CoRL 2026, with a $1,000 Travel Award.', '/vlalert/', 'VLAlert'],
   ['DriveMotion is headed to WACV 2027: 400 h of driver motion.', '/drivemotion/', 'DriveMotion'],
   ['DriveDNA: 4,121 drives, 465 drivers, 975 h of naturalistic driving.', '/drivedna/', 'DriveDNA'],
   ['ADAS-TO: 15,659 real takeovers from 327 drivers across 22 brands.', '/adasto/', 'ADAS-TO'],

@@ -50,8 +50,8 @@ body.dark-site{margin:0;background:var(--bg-0);color:var(--text-dim);font-family
   .dk-links{position:fixed;top:58px;right:0;left:0;flex-direction:column;align-items:stretch;gap:0;
     background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     border-bottom:1px solid var(--border);padding:.5rem 1rem 1rem;margin:0;
-    transform:translateY(-130%);transition:transform .25s;pointer-events:none}
-  .dk-nav.open .dk-links{transform:none;pointer-events:auto}
+    transform:translateY(-130%);transition:transform .25s,visibility 0s .25s;pointer-events:none;visibility:hidden}
+  .dk-nav.open .dk-links{transform:none;pointer-events:auto;visibility:visible;transition:transform .25s}
   .dk-links a{padding:.75rem .8rem}
   .dk-links a.cv-btn{text-align:center;margin-top:.4rem}
 }

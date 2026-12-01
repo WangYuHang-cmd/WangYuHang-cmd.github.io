@@ -14,6 +14,8 @@
   --acc-baton:#f0c34e;       --acc-baton-rgb:240,195,78;
   --acc-drivedna:#b07cff;    --acc-drivedna-rgb:176,124,255;
   --acc-drivemotion:#3ddc97; --acc-drivemotion-rgb:61,220,151;
+  --acc-cantraj:#ff7ac6;     --acc-cantraj-rgb:255,122,198;
+  --acc-vtt:#a3e635;         --acc-vtt-rgb:163,230,53;
 }
 
 /* ---------- frame with four corner ticks (tick colour follows --acc when a component sets it) ---------- */

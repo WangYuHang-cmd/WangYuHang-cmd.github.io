@@ -22,22 +22,8 @@ In this new era of transportation featuring self-driving and machine learning, c
 
 ---
 
-## Our Fundings
-
-- Project:  <br>
-
----
-
 ## Team Members
 
 - **Advisor:** Prof. Hao Zhou <br>
 - **Members @2024 Fall:** Yuhang Wang, Shengming Yuan <br>
 - **Members @2025 Fall:** [Join us!](https://sites.google.com/view/haozhou-cv)<br>
-
----
-
-## Some Group Photos
-
-<div>
-<img src="s">
-</div>

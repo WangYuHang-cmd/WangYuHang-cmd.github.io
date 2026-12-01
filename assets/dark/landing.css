@@ -144,7 +144,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 .focus-item span:last-child{color:var(--text-mute);font-size:.82rem;line-height:1.5}
 
 /* ---------- 02 projects bento ---------- */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"dm dm dm vl vl vl" "td td ad ad ol ol" "bt bt dd dd xx xx";gap:1.1rem}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"dm dm dm vl vl vl" "td td ad ad ol ol" "bt bt dd dd xx xx" "ct ct vt vt xx xx";gap:1.1rem}
 .tile[data-proj="drivemotion"]{grid-area:dm;--acc:var(--acc-drivemotion);--acc-rgb:var(--acc-drivemotion-rgb)}
 .tile[data-proj="vlalert"]{grid-area:vl;--acc:var(--acc-vlalert);--acc-rgb:var(--acc-vlalert-rgb)}
 .tile[data-proj="tridrive"]{grid-area:td;--acc:var(--acc-tridrive);--acc-rgb:var(--acc-tridrive-rgb)}
@@ -152,6 +152,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 .tile[data-proj="openlka"]{grid-area:ol;--acc:var(--acc-openlka);--acc-rgb:var(--acc-openlka-rgb)}
 .tile[data-proj="baton"]{grid-area:bt;--acc:var(--acc-baton);--acc-rgb:var(--acc-baton-rgb)}
 .tile[data-proj="drivedna"]{grid-area:dd;--acc:var(--acc-drivedna);--acc-rgb:var(--acc-drivedna-rgb)}
+.tile[data-proj="cantraj"]{grid-area:ct;--acc:var(--acc-cantraj);--acc-rgb:var(--acc-cantraj-rgb)}
+.tile[data-proj="vtt"]{grid-area:vt;--acc:var(--acc-vtt);--acc-rgb:var(--acc-vtt-rgb)}
 .tile[data-proj="all-projects"]{grid-area:xx;--acc:var(--accent-2);--acc-rgb:51,224,255}
 .lp a.tile{position:relative;display:flex;flex-direction:column;min-width:0;color:var(--text-dim);
   transition:transform var(--d-base) var(--ease-out),border-color var(--d-base),box-shadow var(--d-base)}
@@ -195,6 +197,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 .tile-index [data-proj="openlka"]{--acc:var(--acc-openlka);--acc-rgb:var(--acc-openlka-rgb)}
 .tile-index [data-proj="baton"]{--acc:var(--acc-baton);--acc-rgb:var(--acc-baton-rgb)}
 .tile-index [data-proj="drivedna"]{--acc:var(--acc-drivedna);--acc-rgb:var(--acc-drivedna-rgb)}
+.tile-index [data-proj="cantraj"]{--acc:var(--acc-cantraj);--acc-rgb:var(--acc-cantraj-rgb)}
+.tile-index [data-proj="vtt"]{--acc:var(--acc-vtt);--acc-rgb:var(--acc-vtt-rgb)}
 
 /* ---------- 03 selected publications ---------- */
 .pubs{list-style:none;margin:0;padding:0}
@@ -250,7 +254,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   .stat{grid-column:span 2}
   .stat:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--hud-line)}
   .stat:nth-child(4){border-left:0}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"dm dm" "vl vl" "td ad" "ol bt" "dd xx"}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"dm dm" "vl vl" "td ad" "ol bt" "dd ct" "vt xx"}
   .lp a.tile--lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   .tile--lg .tile-media{aspect-ratio:auto;min-height:260px;height:100%;border-radius:3px 0 0 3px}
   .lp .tile--lg .tile-media img{position:absolute;inset:0}

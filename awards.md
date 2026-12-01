@@ -74,7 +74,7 @@ title: Awards
 </ul>
 </header>
 
-> Last update: 16th October 2026 &nbsp; [中文版本 (Chinese Version)](https://Wangyuhang-cmd.github.io/file/awards-zh/)
+> Last update: 1st December 2026 &nbsp; [中文版本 (Chinese Version)](/file/awards-zh/)
 
 <div class="hud-page aw" markdown="0">
 

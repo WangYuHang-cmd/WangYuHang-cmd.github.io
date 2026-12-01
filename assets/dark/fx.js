@@ -122,4 +122,7 @@
       lazies.forEach(function (el) { eio.observe(el); });
     }
   }
+
+  /* copyright year */
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 })();

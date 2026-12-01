@@ -16,7 +16,7 @@ Below is the full set of projects. Explore more of my work on
 
 <style>
 .works-wrap{--accent:#2563eb}
-.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin:1.6rem 0 1rem}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.4rem;margin:1.6rem 0 1rem}
 .work-card{display:flex;flex-direction:column;background:#fff;border:1px solid #ececec;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .15s ease,box-shadow .15s ease}
 .work-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.12)}
 .work-card .thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:#f2f4f8}
@@ -38,7 +38,7 @@ Below is the full set of projects. Explore more of my work on
 <div class="works-grid">
 
   <div class="work-card">
-    <a class="thumb" href="/cantraj/"><img src="/images/th_cantraj.jpg" alt="CANTraj"></a>
+    <a class="thumb" href="/cantraj/"><img src="/images/th_cantraj.jpg" alt="CANTraj" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">paper under review · 2026</div>
       <h3><a href="/cantraj/">CANTraj</a></h3>
@@ -54,9 +54,9 @@ Below is the full set of projects. Explore more of my work on
   </div>
 
   <div class="work-card">
-    <a class="thumb" href="/vtt/"><img src="/images/th_vtt.jpg" alt="VTT"></a>
+    <a class="thumb" href="/vtt/"><img src="/images/th_vtt.jpg" alt="VTT" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
-      <div class="venue">IEEE IV 2027 · in submission</div>
+      <div class="venue">IEEE IV 2027 · submitted</div>
       <h3><a href="/vtt/">VTT</a></h3>
       <p class="blurb">From 60-s windows of trajectory and CAN signals, infer a car's footprint size class (SMALL / MID / LARGE) and powertrain (BEV vs ICE) for car models never seen in training — 9,062 drives, 3,949.8 h and 174 car models, with a held-out-model benchmark scored at drive and vehicle level.</p>
       <div class="badges">
@@ -69,7 +69,7 @@ Below is the full set of projects. Explore more of my work on
   </div>
 
   <div class="work-card">
-    <a class="thumb" href="/tridrive/"><img src="/images/th_tridrive.jpg" alt="TriDrive"></a>
+    <a class="thumb" href="/tridrive/"><img src="/images/th_tridrive.jpg" alt="TriDrive" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">arXiv 2026 · under review</div>
       <h3><a href="/tridrive/">TriDrive</a></h3>
@@ -84,7 +84,7 @@ Below is the full set of projects. Explore more of my work on
   </div>
 
   <div class="work-card">
-    <a class="thumb" href="/openlka/"><img src="/images/th_openlka.jpg" alt="OpenLKA"></a>
+    <a class="thumb" href="/openlka/"><img src="/images/th_openlka.jpg" alt="OpenLKA" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">IEEE ITSC 2025</div>
       <h3><a href="/openlka/">OpenLKA</a></h3>
@@ -99,21 +99,21 @@ Below is the full set of projects. Explore more of my work on
   </div>
 
   <div class="work-card">
-    <a class="thumb" href="/adasto/"><img src="/images/th_adasto.jpg" alt="ADAS-TO"></a>
+    <a class="thumb" href="/adasto/"><img src="/images/th_adasto.jpg" alt="ADAS-TO" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">IEEE ITSC 2026</div>
       <h3><a href="/adasto/">ADAS-TO</a></h3>
-      <p class="blurb">15,000+ real-world ADAS takeover events from 327 drivers across 22 brands — multimodal and vision-language-annotated — capturing the moment drivers reclaim control.</p>
+      <p class="blurb">15,659 real-world ADAS takeover clips from 327 drivers across 22 brands — multimodal and vision-language-annotated — capturing the moment drivers reclaim control.</p>
       <div class="badges">
         <a class="primary" href="/adasto/">Project Page →</a>
         <a href="https://arxiv.org/abs/2603.06986" target="_blank">arXiv</a>
         <a href="https://github.com/OpenLKA/ADAS-TO" target="_blank">GitHub</a>
-        <a href="https://huggingface.co/datasets/HenryYHW/ADAS-TO" target="_blank">🤗 Data</a>
+        <a href="https://huggingface.co/datasets/MOTIF-Lab/ADAS-TO" target="_blank">🤗 Data</a>
       </div>
     </div>
   </div>
   <div class="work-card">
-    <a class="thumb" href="/baton/"><img src="/images/th_baton.jpg" alt="BATON"></a>
+    <a class="thumb" href="/baton/"><img src="/images/th_baton.jpg" alt="BATON" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">Accepted KDD 2027 (round 1)</div>
       <h3><a href="/baton/">BATON</a></h3>
@@ -128,7 +128,7 @@ Below is the full set of projects. Explore more of my work on
   </div>
 
   <div class="work-card">
-    <a class="thumb" href="/drivedna/"><img src="/images/th_drivedna.jpg" alt="DriveDNA"></a>
+    <a class="thumb" href="/drivedna/"><img src="/images/th_drivedna.jpg" alt="DriveDNA" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">Accepted KDD 2027 (round 1)</div>
       <h3><a href="/drivedna/">DriveDNA</a></h3>
@@ -144,7 +144,7 @@ Below is the full set of projects. Explore more of my work on
 
 
   <div class="work-card">
-    <a class="thumb" href="/drivemotion/"><img src="/images/th_drivemotion.jpg" alt="DriveMotion"></a>
+    <a class="thumb" href="/drivemotion/"><img src="/images/th_drivemotion.jpg" alt="DriveMotion" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">IEEE/CVF WACV 2027</div>
       <h3><a href="/drivemotion/">DriveMotion</a></h3>
@@ -158,14 +158,14 @@ Below is the full set of projects. Explore more of my work on
   </div>
 
   <div class="work-card">
-    <a class="thumb" href="/vlalert/"><img src="/images/th_vlalert.jpg" alt="VLAlert"></a>
+    <a class="thumb" href="/vlalert/"><img src="/images/th_vlalert.jpg" alt="VLAlert" width="620" height="388" loading="lazy" decoding="async"></a>
     <div class="body">
       <div class="venue">CoRL 2026</div>
       <h3><a href="/vlalert/">VLAlert</a></h3>
       <p class="blurb">Observe Before You Alert: a vision–language framework for adaptive driver alerting (SILENT / OBSERVE / ALERT), with VLAlert-Bench — 192,892 one-second labeled ticks from six datasets.</p>
       <div class="badges">
         <a class="primary" href="/vlalert/">Project Page →</a>
-        <a href="/file/Observe_Before_You_Alert.pdf" target="_blank">Paper</a>
+        <a href="https://arxiv.org/abs/2609.08130" target="_blank">Paper</a>
         <a href="https://arxiv.org/abs/2609.08130" target="_blank">arXiv</a>
         <a href="https://huggingface.co/datasets/HenryYHW/VLAlert" target="_blank">🤗 Data</a>
       </div>
