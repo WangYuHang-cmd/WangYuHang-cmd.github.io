@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """DriveDNA page exports — LOCAL side. Pulls the server output, adds the embedding (already exported by fixtures_server.py),
-the leakage ladder + leaderboard from the paper tables, sources/numbers/preview/manifest. Usage: drivedna_export.py [--pull] [--force]"""
+the leakage ladder + leaderboard from the paper tables, sources/numbers/preview/manifest. Usage: drivedna_export.py [--pull] [--force]
+Section 02 plays the matched pairs as side-by-side videos built by drivedna_pair_video.py; this export restores the server kit's stills and
+anchor-clock signals, so run drivedna_pair_video.py --publish-only --private DIR after it."""
 import argparse, glob, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import PATHS, CAPS, write_json, carry_review, num, lqip, ffprobe, sha256_file, entry_hash

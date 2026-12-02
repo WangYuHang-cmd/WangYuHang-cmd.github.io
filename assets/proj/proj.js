@@ -195,10 +195,13 @@
     var stripsBox = $('.pj-sc__strips', root); if (!stripsBox) { stripsBox = el('div', 'pj-sc__strips'); } if (stripsBox.parentNode !== body) body.appendChild(stripsBox);
     this.stripsBox = stripsBox;
     if (this.media) { root.classList.toggle('pj-sc--side', root.hasAttribute('data-side')); var stage = el('div', 'pj-sc__stage'); body.insertBefore(stage, this.media); stage.appendChild(this.media); if (root.hasAttribute('data-side')) stage.appendChild(stripsBox); }
-    if (this.media && !this.hero) {
+    if (this.media && !this.hero && !this.video) root.classList.add('pj-sc--stills'); // stills only: no video-style overlay
+    if (this.media && !this.hero && this.video) {
       var pb = el('button', 'pj-sc__play'); pb.type = 'button'; pb.setAttribute('aria-label', 'Play clip');
       pb.innerHTML = '<svg class="ic ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="ic ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
       this.media.appendChild(pb); this.playBtn = pb; pb.addEventListener('click', function () { self.toggle(); });
+      root.classList.add('pj-sc--video'); // a click or tap anywhere on the picture plays/pauses too (scrubber videos carry no native controls)
+      this.media.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('button, a, input, select, textarea, label')) return; self.toggle(); });
     }
     if (this.media) { this.hud = $('.pj-sc__hud', this.media); if (!this.hud) { this.hud = el('div', 'pj-sc__hud'); this.media.appendChild(this.hud); } this.lamp = el('span', 'pj-sc__lamp'); this.lamp.setAttribute('aria-hidden', 'true'); this.media.appendChild(this.lamp); }
     // strips: authored canvases or generated from data-strips
@@ -209,18 +212,18 @@
       var row = el('div', 'pj-sc__row'); this.legend = el('p', 'pj-legend'); row.appendChild(this.legend);
       this.winBtn = el('button', 'chip chip--sm', 'Full clip'); this.winBtn.type = 'button'; this.winBtn.setAttribute('aria-pressed', 'false'); row.appendChild(this.winBtn); stripsBox.appendChild(row);
       this.winBtn.addEventListener('click', function () { self.st.full = !self.st.full; self.winBtn.setAttribute('aria-pressed', String(self.st.full)); self.winBtn.textContent = self.st.full ? 'Zoom · 20 s' : 'Full clip'; root.classList.toggle('is-full', self.st.full); self.st.dirty = true; self.kick(); });
-      this.scrub.addEventListener('input', function () { self.st.scrubbing = true; self.seek(+self.scrub.value / 10, 'scrub'); });
-      this.scrub.addEventListener('change', function () { self.st.scrubbing = false; self.st.userStarted = true; self.seek(+self.scrub.value / 10); });
+      this.scrub.addEventListener('input', function () { self.st.scrubbing = true; self.seek(self.st.t0 + self.scrub.value / 10, 'scrub'); }); // the slider counts from the clip start
+      this.scrub.addEventListener('change', function () { self.st.scrubbing = false; self.st.userStarted = true; self.seek(self.st.t0 + self.scrub.value / 10); });
       this.tabs = $('.pj-sc__tabs', root); if (!this.tabs) { this.tabs = el('div', 'pj-sc__tabs'); this.tabs.setAttribute('role', 'tablist'); body.insertBefore(this.tabs, body.firstChild); }
       this.evList = el('ol', 'pj-sc__events'); body.appendChild(this.evList);
       var rib = root.getAttribute('data-ribbon'); if (rib) { var r = el('p', 'pj-ribbon'); r.innerHTML = rib; body.appendChild(r); }
       // compact transport for narrow screens
-      var tr = el('div', 'pj-transport'); var tb = el('button', 'btn btn--sm', 'Play/Pause'); tb.type = 'button'; tb.addEventListener('click', function () { self.toggle(); }); var pe = el('button', 'btn btn--sm', '⟨ event'); pe.type = 'button'; pe.addEventListener('click', function () { self.jumpEvent(-1); }); var ne = el('button', 'btn btn--sm', 'event ⟩'); ne.type = 'button'; ne.addEventListener('click', function () { self.jumpEvent(1); }); tr.appendChild(pe); tr.appendChild(tb); tr.appendChild(ne); body.appendChild(tr);
+      var tr = el('div', 'pj-transport'); var tb = el('button', 'btn btn--sm', this.video ? 'Play/Pause' : 'Play traces'); this.trBtn = tb; tb.type = 'button'; tb.addEventListener('click', function () { self.toggle(); }); var pe = el('button', 'btn btn--sm', '⟨ event'); pe.type = 'button'; pe.addEventListener('click', function () { self.jumpEvent(-1); }); var ne = el('button', 'btn btn--sm', 'event ⟩'); ne.type = 'button'; ne.addEventListener('click', function () { self.jumpEvent(1); }); tr.appendChild(pe); tr.appendChild(tb); tr.appendChild(ne); body.appendChild(tr);
     }
     if (this.video) {
       this.video.loop = true; this.video.muted = true; this.video.setAttribute('muted', ''); this.video.playsInline = true; this.video.setAttribute('playsinline', '');
       this.video.addEventListener('play', function () { self.setPlaying(true); }); this.video.addEventListener('pause', function () { self.setPlaying(false); });
-      this.video.addEventListener('seeked', function () { self.st.t = self.video.currentTime; self.st.dirty = true; self.kick(); });
+      this.video.addEventListener('seeked', function () { self.st.t = self.video.currentTime + (self.st.t0 || 0); self.st.dirty = true; self.kick(); });
       this.video.addEventListener('loadedmetadata', function () { if (!self.st.sig && isNum(self.video.duration)) { self.st.dur = self.video.duration; self.st.dirty = true; self.kick(); } });
       if (this.hero) this.video.removeAttribute('controls');
     }
@@ -418,17 +421,20 @@
   Scrubber.prototype.kick = function () { var self = this; if (!this.st.raf) this.st.raf = requestAnimationFrame(function (now) { self.tick(now); }); };
   Scrubber.prototype.tick = function (now) {
     var st = this.st; st.raf = 0;
-    if (st.playing) { if (this.video) { if (!st.vfcOn) st.t = this.video.currentTime + (st.t0 || 0); } else { st.t = st.t0 + ((now - st.clock0) / 1000) % (st.dur || 1); } st.dirty = true; }
+    if (st.playing) { if (this.video) { if (!st.vfcOn || now - (st.vfcAt || 0) > 300) st.t = this.video.currentTime + (st.t0 || 0); /* no frame callback for 300 ms: follow currentTime */ } else { st.t = st.t0 + ((now - st.clock0) / 1000) % (st.dur || 1); } st.dirty = true; }
     if (st.dirty) { st.dirty = false; this.render(now); }
     if (st.playing) this.kick();
   };
   Scrubber.prototype.setPlaying = function (on) {
+    if (this.trBtn && !this.video) this.trBtn.textContent = on ? 'Pause traces' : 'Play traces';
     var st = this.st; if (st.playing === on) return; st.playing = on; this.root.classList.toggle('is-playing', on);
     if (this.playBtn) this.playBtn.setAttribute('aria-label', on ? 'Pause clip' : 'Play clip');
     if (on) { if (this.video && this.video.requestVideoFrameCallback) this.startVFC(); else if (!this.video) st.clock0 = performance.now() - (st.t - st.t0) * 1000; this.kick(); } else { this.stopVFC(); if (this.video) st.t = this.video.currentTime + st.t0; st.dirty = true; this.kick(); }
     if (st.userStarted) this.announce(on ? 'Playing' : 'Paused at ' + (st.t - st.t0).toFixed(1) + ' s');
   };
-  Scrubber.prototype.startVFC = function () { var self = this, v = this.video; if (this.vfcId) return; this.st.vfcOn = true; (function req() { self.vfcId = v.requestVideoFrameCallback(function (now, m) { self.vfcId = 0; self.st.t = m.mediaTime + self.st.t0; self.st.dirty = true; self.kick(); if (self.st.playing) req(); else self.st.vfcOn = false; }); })(); };
+  Scrubber.prototype.startVFC = function () { var self = this, v = this.video; if (this.vfcId) return; this.st.vfcOn = true; (function req() { self.vfcId = v.requestVideoFrameCallback(function (now, m) { self.vfcId = 0;
+    var mt = m.mediaTime; if (!(Math.abs(mt - v.currentTime) < 0.5)) mt = v.currentTime; // Firefox keeps adding the clip length to mediaTime after every loop
+    self.st.vfcAt = performance.now(); self.st.t = mt + self.st.t0; self.st.dirty = true; self.kick(); if (self.st.playing) req(); else self.st.vfcOn = false; }); })(); };
   Scrubber.prototype.stopVFC = function () { if (this.vfcId && this.video && this.video.cancelVideoFrameCallback) this.video.cancelVideoFrameCallback(this.vfcId); this.vfcId = 0; this.st.vfcOn = false; };
   Scrubber.prototype.play = function () { if (modalOpen()) return; if (this.video) { if (!this.video.getAttribute('src') && !this.video.querySelector('source')) return; this.video.muted = true; var p = this.video.play(); if (p && p.catch) p.catch(function () {}); } else this.setPlaying(true); };
   Scrubber.prototype.pause = function () { if (this.video) this.video.pause(); else this.setPlaying(false); };
@@ -777,27 +783,40 @@
     var trig = $$('[data-video]'); if (!trig.length) return; var m = makeModal('pj-modal--video'), panel = el('div', 'pj-modal__panel'), head = el('div', 'pj-modal__head'), h = el('h3'), close = el('button', 'iconbtn'); close.type = 'button'; close.setAttribute('data-close', ''); close.setAttribute('aria-label', 'Close'); close.innerHTML = closeSvg; head.appendChild(h); head.appendChild(close); var media = el('div', 'pj-modal__media'), cap = el('p', 'pj-modal__cap'); panel.appendChild(head); panel.appendChild(media); panel.appendChild(cap); m.appendChild(panel); m.setAttribute('aria-label', 'Video');
     trig.forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); h.textContent = b.getAttribute('data-title') || b.textContent.trim(); cap.textContent = b.getAttribute('data-caption') || ''; media.style.setProperty('--ar', b.getAttribute('data-ar') || '16/9'); media.innerHTML = ''; var v = el('video'); v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; if (b.getAttribute('data-poster')) v.poster = b.getAttribute('data-poster'); v.src = b.getAttribute('data-video'); v.setAttribute('aria-label', h.textContent); media.appendChild(v); openModal(m); if (!reduced()) { var p = v.play(); if (p && p.catch) p.catch(function () { var t = el('button', 'pj-modal__tap', 'Tap to play'); t.type = 'button'; t.addEventListener('click', function () { v.play(); t.remove(); }); media.appendChild(t); }); } }); });
   }
-  function initClips() { // standalone clips: <figure class="pj-media"><video> outside any widget or modal trigger
-    var vids = $$('figure.pj-media > video').filter(function (v) { return !v.closest('[data-widget]') && !v.closest('[data-video]') && !v.hasAttribute('controls'); });
+  function initClips() { // standalone clips (<figure class="pj-media"><video> outside widgets and modal triggers): the browser's own
+                        // controls, first frame + duration preloaded near the viewport, muted autoplay while at least half visible
+                        // (desktop, motion allowed); a visitor's pause sticks. Native controls own the clicks; the one exception is
+                        // a first tap on the picture of a clip that has never played: touch browsers answer it by only revealing their
+                        // controls, so if neither play nor pause follows within 450 ms (a native toggle, even a delayed one, comes
+                        // sooner) the clip is started. Taps on the bottom control bar (seek, volume, menus) keep their meaning.
+    var vids = $$('figure.pj-media > video').filter(function (v) { return !v.closest('[data-widget]') && !v.closest('[data-video]'); });
     if (!vids.length) return;
-    var manual = reduced() || saveData() || win.innerWidth < 768 || !('IntersectionObserver' in win); // these get native controls instead of autoplay
+    var io = 'IntersectionObserver' in win, auto = io && !(reduced() || saveData() || win.innerWidth < 768);
+    var near = io ? new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; near.unobserve(e.target); if (e.target.preload === 'none') e.target.preload = 'metadata'; }); }, { rootMargin: '300px 0px' }) : null;
     vids.forEach(function (v) {
-      var fig = v.parentNode, cap = $('figcaption', fig);
       v.muted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; v.setAttribute('playsinline', '');
-      if (manual) { v.controls = true; return; }
-      var user = null; // null: follow visibility; true/false: the visitor played/paused it
-      var badge = el('span', 'pj-clip__play'); badge.setAttribute('aria-hidden', 'true'); fig.appendChild(badge); fig.classList.add('pj-clip');
-      v.tabIndex = 0; v.setAttribute('role', 'button');
-      if (!v.getAttribute('aria-label')) v.setAttribute('aria-label', 'Play or pause clip' + (cap ? ': ' + cap.textContent.trim() : ''));
-      function play() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.controls = true; }); }
-      function toggle() { if (v.paused) { user = true; play(); } else { user = false; v.pause(); } }
-      v.addEventListener('click', toggle);
-      badge.addEventListener('click', toggle);
-      v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-      v.addEventListener('play', function () { fig.classList.add('is-playing'); });
-      v.addEventListener('pause', function () { fig.classList.remove('is-playing'); });
+      v.controls = true; v.parentNode.classList.add('pj-clip');
+      if (near) near.observe(v); else v.preload = 'metadata';
+      var armed = false;
+      function arm(e) { // (touch browsers swallow the tap without a click event, hence pointerup as well as click)
+        if (armed || !v.paused || v.played.length || e.clientY > v.getBoundingClientRect().bottom - 56) return;
+        var acted = false; function mark() { acted = true; }
+        armed = true; v.addEventListener('play', mark); v.addEventListener('pause', mark);
+        setTimeout(function () { armed = false; v.removeEventListener('play', mark); v.removeEventListener('pause', mark);
+          if (!acted && v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* refused or interrupted: the controls remain */ }); } }, 450);
+      }
+      v.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') arm(e); });
+      v.addEventListener('click', arm);
+      if (!auto) return;
+      var held = false, expPlay = 0, expPause = 0; // held: the visitor paused it; exp*: media events caused by this script
+      v.addEventListener('play', function () { if (expPlay) { expPlay--; return; } held = false; });
+      v.addEventListener('pause', function () { if (expPause) { expPause--; return; } held = true; });
+      function play() { if (!v.paused) return; expPlay++; var pr = v.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'NotAllowedError' && expPlay) expPlay--; }); } // refused: no 'play' event fired
+      function pause() { if (v.paused) return; expPause++; v.pause(); }
       new IntersectionObserver(function (es) { var e = es[es.length - 1];
-        if (e.intersectionRatio >= 0.5) { if (user !== false && !modalOpen()) play(); } else if (!v.paused) v.pause();
+        if (e.intersectionRatio >= 0.5) { if (!held && !modalOpen()) play(); } else pause();
       }, { threshold: [0, 0.5] }).observe(v);
     });
   }
